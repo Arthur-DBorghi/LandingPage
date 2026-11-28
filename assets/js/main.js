@@ -43,6 +43,7 @@ if (campoModelo) {
     consultoria: "Consultoria e serviços",
     petshop: "Pet shop e serviços com agenda",
     manicure: "Manicure e pedicure",
+    jiujitsu: "Jiu-jitsu e artes marciais",
   };
   const vindo = new URLSearchParams(location.search).get("modelo");
   if (nomes[vindo]) campoModelo.value = nomes[vindo];

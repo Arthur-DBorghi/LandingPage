@@ -1,5 +1,5 @@
 // @ts-check
-// Integração: converte cada uma das 6 vitrines num site de cliente e confere o resultado.
+// Integração: converte cada uma das vitrines num site de cliente e confere o resultado.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
@@ -42,6 +42,14 @@ const CLIENTES = {
     whatsapp: NUMERO,
     bairro: { artigo: "a", nome: "Granja Viana" },
   },
+  jiujitsu: {
+    modelo: "jiujitsu",
+    nome: { artigo: "a", nome: "Academia Leão" },
+    whatsapp: NUMERO,
+    cidade: "Cotia",
+    bairro: { artigo: "o", nome: "Jardim Passárgada" },
+    endereco: "Rua das Palmeiras, 90",
+  },
 };
 
 /** Restos da vitrine que não podem aparecer no site de um cliente. */
@@ -49,7 +57,7 @@ const PROIBIDOS = [
   "Navalha Fina", "NAVALHA FINA", "Focinho Feliz", "Clara Andrade", "Olá, Clara", "a Clara",
   "noindex", "demo.js", "demo.css", "data-modelo", "data-plano", "negócio fictício",
   "Modelo de demonstração", "../", "favicon.png", "Vila Nova", "no Centro",
-  "Lumi", "Jardim das Flores",
+  "Lumi", "Jardim das Flores", "Kaizen", "Parque das Árvores",
 ];
 
 for (const [modelo, cliente] of Object.entries(CLIENTES)) {

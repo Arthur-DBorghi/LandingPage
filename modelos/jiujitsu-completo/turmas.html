@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turmas e horários | Dojô Kaizen Jiu-Jitsu no Parque das Árvores</title>
+  <meta name="description" content="Grade de horários do Dojô Kaizen: kids 4 a 13 anos, iniciantes, adulto todos os níveis, feminino e no-gi, de segunda a sábado." />
+  <!-- Modelo fictício: não deve aparecer no Google -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png" />
+  <link rel="preload" href="../../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../comum/demo.css" />
+  <link rel="stylesheet" href="../comum/animacoes.css" />
+  <link rel="stylesheet" href="../jiujitsu/style.css" />
+  <link rel="stylesheet" href="../comum/site.css" />
+  <link rel="stylesheet" href="site-jiujitsu.css" />
+</head>
+<body data-modelo="jiujitsu" data-plano="site">
+
+  <!-- Faixa de demonstração: carregada logo no início (sem defer) para não empurrar a página depois de aparecer -->
+  <script src="../comum/demo.js"></script>
+
+  <header class="nav">
+    <a href="index.html" class="marca">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#16130F" />
+        <rect x="6" y="17" width="28" height="7" rx="1.5" fill="#C0262D" />
+        <rect x="15.5" y="14" width="9" height="13" rx="2" fill="#F5F1E8" />
+        <path d="M18 26 l-4 8 M22 26 l4 8" stroke="#C0262D" stroke-width="3.4" stroke-linecap="round" />
+      </svg>
+      <span>Dojô Kaizen</span>
+    </a>
+    <nav aria-label="Páginas">
+      <a href="index.html">Início</a>
+      <a href="turmas.html" aria-current="page">Turmas e horários</a>
+      <a href="planos.html">Planos</a>
+      <a href="professores.html">Professores</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center">
+      <a href="#" class="botao botao-pequeno" data-whats="Olá! Vim pelo site e quero agendar uma aula experimental.">Aula grátis</a>
+      <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="gaveta-fundo" aria-hidden="true"></div>
+  <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert>
+    <div class="gaveta-topo">
+      <a href="index.html" class="marca"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#16130F" />
+        <rect x="6" y="17" width="28" height="7" rx="1.5" fill="#C0262D" />
+        <rect x="15.5" y="14" width="9" height="13" rx="2" fill="#F5F1E8" />
+        <path d="M18 26 l-4 8 M22 26 l4 8" stroke="#C0262D" stroke-width="3.4" stroke-linecap="round" />
+      </svg><span>Dojô Kaizen</span></a>
+      <button type="button" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+    </div>
+    <a href="index.html" class="gaveta-link">Início</a>
+    <a href="turmas.html" class="gaveta-link" aria-current="page">Turmas e horários</a>
+    <a href="planos.html" class="gaveta-link">Planos</a>
+    <a href="professores.html" class="gaveta-link">Professores</a>
+    <a href="contato.html" class="gaveta-link">Contato</a>
+    <a href="#" class="botao" data-whats="Olá! Vim pelo site e quero agendar uma aula experimental.">Agendar aula experimental</a>
+  </nav>
+
+  <main id="topo">
+    <section class="cabecalho-pagina">
+      <p class="trilha"><a href="index.html">Início</a> / Turmas e horários</p>
+      <p class="sobretitulo">Turmas e horários</p>
+      <h1>Uma turma para cada idade e momento</h1>
+      <p class="lead">Escolha pela idade e pelo horário. Na dúvida, comece pela turma de iniciantes: o professor indica quando mudar.</p>
+    </section>
+
+    <section class="secao">
+      <div class="titulo-secao">
+        <p class="sobretitulo">Grade da semana</p>
+        <h2>Horários das aulas</h2>
+      </div>
+      <div class="grade-rolagem" tabindex="0" role="region" aria-label="Grade de horários">
+        <table class="grade">
+          <thead>
+            <tr><th scope="col">Horário</th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th><th scope="col">Sáb</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">7h</th><td aria-label="sem aula">–</td><td>Feminino</td><td aria-label="sem aula">–</td><td>Feminino</td><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td></tr>
+            <tr><th scope="row">10h</th><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td><td>Adulto</td></tr>
+            <tr><th scope="row">17h30</th><td>Kids 4 a 7</td><td>Kids 8 a 13</td><td>Kids 4 a 7</td><td>Kids 8 a 13</td><td aria-label="sem aula">–</td><td aria-label="sem aula">–</td></tr>
+            <tr><th scope="row">19h</th><td>Iniciantes</td><td aria-label="sem aula">–</td><td>Iniciantes</td><td aria-label="sem aula">–</td><td>Iniciantes</td><td aria-label="sem aula">–</td></tr>
+            <tr><th scope="row">20h</th><td aria-label="sem aula">–</td><td>Adulto</td><td aria-label="sem aula">–</td><td>Adulto</td><td>No-gi</td><td aria-label="sem aula">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="so-leitor">As turmas</h2>
+      <ul class="servicos">
+        <li>
+          <h3>Kids 4 a 7 anos</h3>
+          <p>Coordenação, disciplina e brincadeiras com técnica.</p>
+          <p class="quando">Seg e qua · 17h30 <small>· 45 min</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Kids 4 a 7 anos.">Agendar aula grátis →</a>
+        </li>
+        <li>
+          <h3>Kids 8 a 13 anos</h3>
+          <p>Técnica de verdade, respeito e foco, com graduação própria.</p>
+          <p class="quando">Ter e qui · 17h30 <small>· 1h</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Kids 8 a 13 anos.">Agendar aula grátis →</a>
+        </li>
+        <li class="mais-pedido">
+          <span class="selo-servico">Comece por aqui</span>
+          <h3>Iniciantes</h3>
+          <p>Fundamentos e defesa pessoal, sem treino pesado no começo.</p>
+          <p class="quando">Seg, qua e sex · 19h <small>· 1h</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Iniciantes.">Agendar aula grátis →</a>
+        </li>
+        <li>
+          <h3>Adulto todos os níveis</h3>
+          <p>Técnica, drills e treino livre (rola) no fim da aula.</p>
+          <p class="quando">Ter e qui · 20h · sáb · 10h <small>· 1h30</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Adulto todos os níveis.">Agendar aula grátis →</a>
+        </li>
+        <li>
+          <h3>Feminino</h3>
+          <p>Só para mulheres, com a professora Carla. Do zero ao avançado.</p>
+          <p class="quando">Ter e qui · 7h <small>· 1h</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Feminino.">Agendar aula grátis →</a>
+        </li>
+        <li>
+          <h3>Sem kimono (no-gi)</h3>
+          <p>Jiu-jitsu de bermuda e rash guard, mais dinâmico.</p>
+          <p class="quando">Sex · 20h <small>· 1h</small></p>
+          <a href="#" class="link-seta" data-whats="Olá! Quero agendar uma aula experimental na turma Sem kimono (no-gi).">Agendar aula grátis →</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <h2>O primeiro treino é por nossa conta</h2>
+      <p>Escolha a turma, venha conhecer o dojô e tire as dúvidas com o professor.</p>
+      <a href="#" class="botao botao-claro" data-whats="Olá! Vim pelo site e quero agendar uma aula experimental.">Agendar aula experimental</a>
+    </section>
+
+  </main>
+
+  <footer class="rodape-completo">
+    <div class="rodape-grade">
+      <div>
+        <a href="index.html" class="marca"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#16130F" />
+        <rect x="6" y="17" width="28" height="7" rx="1.5" fill="#C0262D" />
+        <rect x="15.5" y="14" width="9" height="13" rx="2" fill="#F5F1E8" />
+        <path d="M18 26 l-4 8 M22 26 l4 8" stroke="#C0262D" stroke-width="3.4" stroke-linecap="round" />
+      </svg><span>Dojô Kaizen</span></a>
+        <p>Jiu-jitsu para crianças e adultos no Parque das Árvores, com professores faixa preta e a primeira aula grátis.</p>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="turmas.html">Turmas e horários</a></li>
+            <li><a href="planos.html">Planos</a></li>
+            <li><a href="professores.html">Professores</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <ul>
+          <li>Seg a sex: 7h às 22h</li>
+          <li>Sábado: 9h às 13h</li>
+          <li>Domingo: fechado</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li>Rua Exemplo, 321, Parque das Árvores</li>
+          <li><a href="#" data-whats="Olá! Vim pelo site e quero agendar uma aula experimental.">WhatsApp</a></li>
+          <li><a href="#" data-whats="Olá! Vim pelo site e tenho uma dúvida.">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="assinatura">© Dojô Kaizen Jiu-Jitsu · negócio fictício para demonstração</p>
+  </footer>
+
+  <a href="#" class="whats-flutuante" aria-label="Agendar aula pelo WhatsApp" data-whats="Olá! Vim pelo site e quero agendar uma aula experimental.">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <script src="../comum/animacoes.js" defer></script>
+  <script src="../comum/site.js" defer></script>
+</body>
+</html>

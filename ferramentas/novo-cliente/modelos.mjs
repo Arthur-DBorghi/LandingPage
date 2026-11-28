@@ -101,6 +101,25 @@ export const MODELOS = {
       "Fotos reais nos espaços marcados (com autorização das clientes)",
     ],
   },
+  jiujitsu: {
+    rotulo: "Jiu-jitsu e artes marciais",
+    paginas: { lp: ["index.html"], completo: ["index.html", "turmas.html", "planos.html", "professores.html", "contato.html"] },
+    perguntas: ["nome", "whatsapp", "cidade", "bairro", "endereco", "dominio"],
+    nome: { curto: "Dojô Kaizen", completo: "Dojô Kaizen Jiu-Jitsu" },
+    bairro: "Parque das Árvores",
+    endereco: "Rua Exemplo, 321",
+    seoLandingPage: {
+      titulo: "Dojô Kaizen Jiu-Jitsu | Jiu-jitsu no Parque das Árvores",
+      descricao: "Jiu-jitsu para crianças e adultos no Parque das Árvores: turmas kids, iniciantes, adulto e feminino. Primeira aula grátis pelo WhatsApp.",
+    },
+    ficticios: ["Diego", "Carla", "Tiago"],
+    revisar: [
+      "Grade de horários e turmas (idades, dias e duração)",
+      "Planos, preços, desconto família e preços do kimono e acessórios",
+      "Professores: nomes, graduação e textos; tempos médios de cada faixa",
+      "Fotos reais do tatame e da equipe nos espaços marcados",
+    ],
+  },
 };
 
 /** Textos que denunciam conteúdo de demonstração em qualquer vitrine. */

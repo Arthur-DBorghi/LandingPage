@@ -105,7 +105,7 @@ test.describe("Pet shop · preço muda com o porte", () => {
 
 test.describe("Vitrines · botões de WhatsApp", () => {
   soNo("computador");
-  for (const modelo of ["barbearia", "consultoria", "petshop", "manicure"]) {
+  for (const modelo of ["barbearia", "consultoria", "petshop", "manicure", "jiujitsu"]) {
     test(`${modelo}: botão mostra a mensagem e a faixa leva ao orçamento`, async ({ page }) => {
       await page.goto(`/modelos/${modelo}/index.html`);
       const botao = page.locator("main [data-whats]").first();
@@ -123,7 +123,7 @@ test.describe("Vitrines · botões de WhatsApp", () => {
 
 test.describe("Portfólio · landing page ou site completo", () => {
   soNo("computador");
-  for (const modelo of ["barbearia", "consultoria", "petshop", "manicure"]) {
+  for (const modelo of ["barbearia", "consultoria", "petshop", "manicure", "jiujitsu"]) {
     test(modelo, async ({ page, context }) => {
       await page.goto("/index.html#portfolio");
       const card = page.locator(`.projeto-${modelo}`);

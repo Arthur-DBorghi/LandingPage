@@ -49,7 +49,7 @@ await gravarGif("portfolio.gif", { width: 1280, height: 1400 }, async (p) => {
     width: Math.round(caixa.width + margem * 2) & ~1,
     height: Math.round(caixa.height + margem * 2) & ~1,
   };
-  const modelos = ["barbearia", "consultoria", "petshop", "manicure"];
+  const modelos = ["barbearia", "consultoria", "petshop", "manicure", "jiujitsu"];
   for (const modelo of modelos) {
     await p.click(`.projeto-${modelo} .versoes button[data-versao="site"]`);
     await p.mouse.move(0, 0);

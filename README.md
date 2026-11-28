@@ -4,7 +4,7 @@
 
 **Live:** https://arthurborghi.com.br · [Versão em português](README.pt-BR.md)
 
-A side business I run alongside a full-time IT job: ready-made landing pages and 5-page websites for barbershops, nail salons, pet shops, accountants and other local businesses around Cotia and Barueri, near São Paulo. This repository is the sales site, four demo businesses (all fictional) and a private sales panel. Each demo exists as a one-page landing page and as a full 5-page site, with an optional fixed background, so a prospect can compare versions of the same business.
+A side business I run alongside a full-time IT job: ready-made landing pages and 5-page websites for barbershops, nail salons, pet shops, jiu-jitsu gyms, accountants and other local businesses around Cotia and Barueri, near São Paulo. This repository is the sales site, five demo businesses (all fictional) and a private sales panel. Each demo exists as a one-page landing page and as a full 5-page site, with an optional fixed background, so a prospect can compare versions of the same business.
 
 ![Portfolio cards switching between the landing page and the full site, and turning on the fixed background](docs/img/portfolio.gif)
 
@@ -36,7 +36,7 @@ Every WhatsApp button in the demos carries a `data-whats` attribute. On the demo
 Scroll animations only switch on once JavaScript runs (a class on `<html>`), so with JavaScript off nothing is left invisible. They respect the system's reduced-motion setting, and they use the individual `translate`/`scale` properties so they never fight with hover effects that use `transform`.
 
 **6. No JSON template engine, but layout variations.**
-I considered a JSON-driven editor that would generate each client's page and dropped it: every client wants something slightly different, and editing HTML directly is faster than growing a schema to cover every case. Each client starts from a copy of a demo. To keep client sites from looking alike, one stylesheet (`modelos/comum/variacoes.css`) adds variations that work on every demo: four hero layouts, a fixed background that the page scrolls over, and sections that can be reordered or hidden. It only uses classes and variables that all four demos share.
+I considered a JSON-driven editor that would generate each client's page and dropped it: every client wants something slightly different, and editing HTML directly is faster than growing a schema to cover every case. Each client starts from a copy of a demo. To keep client sites from looking alike, one stylesheet (`modelos/comum/variacoes.css`) adds variations that work on every demo: four hero layouts, a fixed background that the page scrolls over, and sections that can be reordered or hidden. It only uses classes and variables that all five demos share.
 
 ## Quality
 
@@ -52,7 +52,7 @@ Every push and pull request runs three jobs in GitHub Actions ([`qualidade.yml`]
   - the sales panel, end to end (see below).
 - **axe-core:** WCAG 2.1 A and AA rules on every page, on desktop and phone, plus heading order.
 - **Lighthouse CI:** 10 pages, 3 runs each, with minimum scores and a layout-shift budget (CLS ≤ 0.1).
-- **Client tool:** converts all eight demos on every push (see below).
+- **Client tool:** converts all ten demos on every push (see below).
 
 A zero-dependency Node server (`testes/servidor.mjs`) mimics Cloudflare's behavior for the tests: directory indexes, the 404 page and the `_redirects` file.
 
@@ -95,7 +95,7 @@ The same core runs in two places. The CLI is there for scripting. The private **
 
 ![The sales panel: generating a site, editing the title in place, then switching the hero and the background](docs/img/painel.gif)
 
-The core never touches Node APIs: each entry point hands it a file reader (`fetch` in the browser, `fs` in Node), and both produce byte-identical sites. The panel's .zip writer is about 100 lines of dependency-free JavaScript. HTML edits are surgical, in the tool and in the panel: parse5 reports the exact position of every tag and attribute, and changes are applied at those offsets, so the client gets the same hand-formatted HTML instead of serializer output. Text typed in the panel is sanitized down to plain text plus the inline tags the demo already uses. Types are checked with JSDoc and `tsc`, still without a build step. On every push, CI converts all eight demos and checks that no demo leftovers remain, every referenced file exists and every button opens the right WhatsApp chat with the same message.
+The core never touches Node APIs: each entry point hands it a file reader (`fetch` in the browser, `fs` in Node), and both produce byte-identical sites. The panel's .zip writer is about 100 lines of dependency-free JavaScript. HTML edits are surgical, in the tool and in the panel: parse5 reports the exact position of every tag and attribute, and changes are applied at those offsets, so the client gets the same hand-formatted HTML instead of serializer output. Text typed in the panel is sanitized down to plain text plus the inline tags the demo already uses. Types are checked with JSDoc and `tsc`, still without a build step. On every push, CI converts all ten demos and checks that no demo leftovers remain, every referenced file exists and every button opens the right WhatsApp chat with the same message.
 
 ## Results
 
@@ -105,7 +105,7 @@ The core never touches Node APIs: each entry point hands it a file reader (`fetc
 | Cumulative Layout Shift | 0 on all audited pages |
 | Largest Contentful Paint (simulated mobile) | 0.9–1.5 s |
 | Page weight | 84–356 KB (the largest is the home page, with the phone mockups) |
-| Automated checks | 209 browser checks per push, 30 Lighthouse runs and 47 tests for the client tool and panel |
+| Automated checks | 250 browser checks per push, 33 Lighthouse runs and 49 tests for the client tool and panel |
 | Hosting cost | Zero (plus R$ 40 a year for the domain) |
 
 As of November 2026 the business has no paying clients yet. This site and its demos are the first thing a prospect sees.

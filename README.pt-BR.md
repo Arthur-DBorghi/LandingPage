@@ -4,7 +4,7 @@
 
 **No ar:** https://arthurborghi.com.br · [English version](README.md)
 
-Um negócio paralelo que eu toco junto com meu trabalho de TI: landing pages e sites de 5 páginas prontos para barbearias, esmalterias, pet shops, contadores e outros negócios locais de Cotia, Barueri e região. Este repositório tem o site de vendas, quatro vitrines de negócios fictícios e um painel de vendas privado. Cada vitrine existe como landing page de uma página e como site completo de 5 páginas, com fundo fixo opcional, para o cliente comparar as versões do mesmo negócio.
+Um negócio paralelo que eu toco junto com meu trabalho de TI: landing pages e sites de 5 páginas prontos para barbearias, esmalterias, pet shops, academias de jiu-jitsu, contadores e outros negócios locais de Cotia, Barueri e região. Este repositório tem o site de vendas, cinco vitrines de negócios fictícios e um painel de vendas privado. Cada vitrine existe como landing page de uma página e como site completo de 5 páginas, com fundo fixo opcional, para o cliente comparar as versões do mesmo negócio.
 
 ![Cards do portfólio alternando entre a landing page e o site completo e ligando o fundo fixo](docs/img/portfolio.gif)
 
@@ -36,7 +36,7 @@ Todo botão de WhatsApp das vitrines tem um atributo `data-whats`. Nas vitrines,
 As animações de rolagem só ligam quando o JavaScript roda (uma classe no `<html>`); sem JavaScript, nada fica invisível. Elas respeitam o "reduzir movimento" do sistema e usam as propriedades `translate`/`scale` separadas, para não brigar com efeitos de hover que usam `transform`.
 
 **6. Sem motor de templates por JSON, mas com variações de layout.**
-Cheguei a considerar um editor que geraria a página de cada cliente a partir de um JSON e desisti: cada cliente quer algo um pouco diferente, e editar o HTML direto é mais rápido que ampliar um esquema para cobrir todos os casos. Cada cliente parte de uma cópia de uma vitrine. Para os sites não ficarem parecidos, um único CSS (`modelos/comum/variacoes.css`) traz variações que funcionam em todas as vitrines: quatro estilos de topo, um fundo fixo com a página rolando por cima, e seções que mudam de ordem ou ficam escondidas. Ele só usa classes e variáveis que as quatro vitrines têm em comum.
+Cheguei a considerar um editor que geraria a página de cada cliente a partir de um JSON e desisti: cada cliente quer algo um pouco diferente, e editar o HTML direto é mais rápido que ampliar um esquema para cobrir todos os casos. Cada cliente parte de uma cópia de uma vitrine. Para os sites não ficarem parecidos, um único CSS (`modelos/comum/variacoes.css`) traz variações que funcionam em todas as vitrines: quatro estilos de topo, um fundo fixo com a página rolando por cima, e seções que mudam de ordem ou ficam escondidas. Ele só usa classes e variáveis que as cinco vitrines têm em comum.
 
 ## Qualidade
 
@@ -52,7 +52,7 @@ Cada push e cada pull request rodam três jobs no GitHub Actions ([`qualidade.ym
   - o painel de vendas, do começo ao fim (ver abaixo).
 - **axe-core:** regras WCAG 2.1 níveis A e AA em todas as páginas, no computador e no celular, além da ordem dos títulos.
 - **Lighthouse CI:** 10 páginas, 3 execuções cada, com notas mínimas e limite de deslocamento de layout (CLS ≤ 0,1).
-- **Ferramenta de clientes:** converte as oito vitrines a cada push (ver abaixo).
+- **Ferramenta de clientes:** converte as dez vitrines a cada push (ver abaixo).
 
 Um servidor Node sem dependências (`testes/servidor.mjs`) imita a Cloudflare nos testes: índice de pastas, página 404 e o arquivo `_redirects`.
 
@@ -95,7 +95,7 @@ O mesmo núcleo roda em dois lugares. A linha de comando serve para automatizar.
 
 ![O painel de vendas: gera o site, edita o título no lugar e troca o topo e o fundo](docs/img/painel.gif)
 
-O núcleo não usa nenhuma API do Node: cada porta de entrada entrega a ele uma função que lê arquivos (`fetch` no navegador, `fs` no Node), e as duas geram sites idênticos byte a byte. O gerador de .zip do painel tem umas 100 linhas de JavaScript, sem dependências. As edições no HTML são cirúrgicas, na ferramenta e no painel: o parse5 informa a posição exata de cada tag e atributo, e as mudanças entram nessas posições. Assim o cliente recebe o mesmo HTML formatado à mão, e não a saída de um serializador. O texto digitado no painel é limpo até sobrar só texto e as tags de destaque que a vitrine já usa. Os tipos são conferidos com JSDoc e `tsc`, ainda sem etapa de build. A cada push, o CI converte as oito vitrines e confere três coisas: nenhum resto de demonstração ficou para trás, todo arquivo citado existe e todo botão abre a conversa certa no WhatsApp, com a mesma mensagem.
+O núcleo não usa nenhuma API do Node: cada porta de entrada entrega a ele uma função que lê arquivos (`fetch` no navegador, `fs` no Node), e as duas geram sites idênticos byte a byte. O gerador de .zip do painel tem umas 100 linhas de JavaScript, sem dependências. As edições no HTML são cirúrgicas, na ferramenta e no painel: o parse5 informa a posição exata de cada tag e atributo, e as mudanças entram nessas posições. Assim o cliente recebe o mesmo HTML formatado à mão, e não a saída de um serializador. O texto digitado no painel é limpo até sobrar só texto e as tags de destaque que a vitrine já usa. Os tipos são conferidos com JSDoc e `tsc`, ainda sem etapa de build. A cada push, o CI converte as dez vitrines e confere três coisas: nenhum resto de demonstração ficou para trás, todo arquivo citado existe e todo botão abre a conversa certa no WhatsApp, com a mesma mensagem.
 
 ## Resultados
 
@@ -105,7 +105,7 @@ O núcleo não usa nenhuma API do Node: cada porta de entrada entrega a ele uma 
 | Deslocamento de layout (CLS) | 0 em todas as páginas auditadas |
 | Maior elemento visível (LCP, celular simulado) | 0,9–1,5 s |
 | Peso das páginas | 84–356 KB (a maior é a inicial, com as telas de celular) |
-| Verificações automáticas | 209 verificações no navegador a cada push, 30 execuções do Lighthouse e 47 testes da ferramenta de clientes e do painel |
+| Verificações automáticas | 250 verificações no navegador a cada push, 33 execuções do Lighthouse e 49 testes da ferramenta de clientes e do painel |
 | Custo de hospedagem | Zero (mais R$ 40 por ano do domínio) |
 
 Em novembro de 2026 o negócio ainda não tem clientes pagantes. Este site e as vitrines são a primeira coisa que um possível cliente vê.

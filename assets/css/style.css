@@ -215,6 +215,13 @@ p { margin: 0; }
 .projeto-link { margin-top: auto; padding-top: 10px; color: var(--texto); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
 .projeto-link::after { content: ""; position: absolute; inset: 0; z-index: 0; } /* o card inteiro abre o modelo */
 .projeto-capa { display: block; overflow: hidden; }
+/* Número ímpar de modelos: o último ocupa a linha toda, com a imagem ao lado do texto */
+@media (min-width: 901px) {
+  .projeto:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .projeto:last-child:nth-child(odd) .projeto-capa { flex: 0 0 calc(50% - 12px); }
+  .projeto:last-child:nth-child(odd) img { height: 100%; border-bottom: 0; border-right: 1px solid var(--linha); }
+  .projeto:last-child:nth-child(odd) .projeto-info { justify-content: center; padding: 28px 32px; }
+}
 .versoes {
   position: relative;
   z-index: 1; /* fica acima do link que cobre o card */
@@ -569,6 +576,7 @@ p { margin: 0; }
 .projeto-consultoria { --cor: #3CC4A2; }
 .projeto-petshop { --cor: #FFC93C; }
 .projeto-manicure { --cor: #F48FB1; }
+.projeto-jiujitsu { --cor: #FF6B6B; }
 .projeto::before {
   content: "";
   position: absolute;
