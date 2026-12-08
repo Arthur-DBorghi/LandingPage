@@ -3,12 +3,22 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 
-const FESTAS = ["carnaval", "pascoa", "junina", "halloween", "natal", "ano-novo"];
+const FESTAS = ["carnaval", "pascoa", "maes", "namorados", "junina", "pais", "outubro-rosa", "halloween", "novembro-azul", "black-friday", "natal", "ano-novo"];
 const COM_LISTA = "/modelos/jiujitsu/index.html"; // tem <meta name="festas"> com todas as datas
 const SEM_LISTA = "/modelos/barbearia/index.html"; // não tem: só liga forçando
 
 test.beforeEach(({}, info) => {
   test.skip(info.project.name === "tablet", "computador e celular bastam");
+});
+
+test("Black Friday e domingos de Mães e Pais calculados certo", async ({ page }) => {
+  await page.goto(COM_LISTA + "?festa=nenhuma");
+  const r = await page.evaluate(() => {
+    const f = (window as any).festas;
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    return [iso(f.blackFriday(2026)), iso(f.blackFriday(2027)), iso(f.blackFriday(2028)), iso(f.nesimo(2027, 4, 0, 2)), iso(f.nesimo(2027, 7, 0, 2))];
+  });
+  expect(r).toEqual(["2026-11-27", "2027-11-26", "2028-11-24", "2027-05-09", "2027-08-08"]);
 });
 
 test("Páscoa calculada certo em anos conhecidos", async ({ page }) => {
@@ -29,8 +39,24 @@ const DIAS: [string, string | null][] = [
   ["2027-06-01", "junina"],
   ["2027-07-15", "junina"],
   ["2027-07-16", null],
-  ["2026-10-24", "halloween"],
-  ["2026-11-01", null],
+  ["2027-04-28", null],
+  ["2027-04-29", "maes"], // 10 dias antes do Dia das Mães (09/05)
+  ["2027-05-09", "maes"],
+  ["2027-06-04", "junina"],
+  ["2027-06-05", "namorados"], // namorados ganha da junina
+  ["2027-06-12", "namorados"],
+  ["2027-06-13", "junina"],
+  ["2027-07-29", "pais"], // 10 dias antes do Dia dos Pais (08/08)
+  ["2027-08-08", "pais"],
+  ["2027-08-09", null],
+  ["2026-10-01", "outubro-rosa"],
+  ["2026-10-23", "outubro-rosa"],
+  ["2026-10-24", "halloween"], // Halloween ganha do Outubro Rosa
+  ["2026-11-01", "novembro-azul"],
+  ["2026-11-22", "novembro-azul"],
+  ["2026-11-23", "black-friday"], // segunda da semana da Black Friday (27/11)
+  ["2026-11-30", "black-friday"], // Cyber Monday
+  ["2027-11-26", "black-friday"],
   ["2026-12-01", "natal"],
   ["2026-12-26", "natal"],
   ["2026-12-27", "ano-novo"],
@@ -106,10 +132,21 @@ for (const festa of FESTAS) {
 test("Páscoa, junina e Halloween têm animação própria (e nada com \"reduzir movimento\")", async ({ page }) => {
   await page.goto(`${SEM_LISTA}?festa=pascoa`);
   await expect(page.locator(".festa-faixa .festa-coelho")).toHaveCount(1);
+  // o coelho volta a passar de 15 a 30 s depois
+  await page.clock.install();
+  await page.goto(`${SEM_LISTA}?festa=pascoa`);
+  await page.evaluate(() => {
+    (window as any).coelhosNovos = 0;
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+      if ((n as Element).classList?.contains("festa-coelho")) (window as any).coelhosNovos++;
+    }))).observe(document.body, { childList: true, subtree: true });
+  });
+  await page.clock.runFor(31000);
+  expect(await page.evaluate(() => (window as any).coelhosNovos)).toBeGreaterThanOrEqual(1);
   await page.goto(`${SEM_LISTA}?festa=junina`);
   expect(await page.locator(".festa-particulas span").count()).toBeGreaterThan(0);
   await page.goto(`${SEM_LISTA}?festa=halloween`);
-  expect(await page.locator(".festa-particulas span").count()).toBeLessThanOrEqual(3);
+  expect(await page.locator(".festa-morcego").count()).toBeLessThanOrEqual(3);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${SEM_LISTA}?festa=pascoa`);
   await expect(page.locator(".festa-coelho")).toHaveCount(0);

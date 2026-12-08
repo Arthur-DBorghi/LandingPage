@@ -16,8 +16,9 @@
    Com texto próprio, a faixa ganha um botão que abre o WhatsApp.
 
    Para testar a aparência em qualquer dia:
-   - ?festa=natal   força uma data (carnaval, pascoa, junina,
-                    halloween, natal, ano-novo; "nenhuma" desliga)
+   - ?festa=natal   força uma data (carnaval, pascoa, maes, namorados,
+                    junina, pais, outubro-rosa, halloween, novembro-azul,
+                    black-friday, natal, ano-novo; "nenhuma" desliga)
    - ?data=2027-02-08  finge que hoje é outro dia (vale a lista
                     da meta "festas")
    ========================================================== */
@@ -36,28 +37,56 @@
   const somarDias = (data, dias) => new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias);
   const entre = (hoje, inicio, fim) => hoje >= inicio && hoje <= fim;
 
-  /** Janela de cada data, para o ano de "hoje" */
+  /** n-ésimo dia da semana de um mês (dia: 0 = domingo, 4 = quinta) */
+  function nesimo(ano, mes, diaDaSemana, n) {
+    const primeiro = 1 + ((diaDaSemana - new Date(ano, mes, 1).getDay() + 7) % 7);
+    return new Date(ano, mes, primeiro + 7 * (n - 1));
+  }
+  /** Black Friday: a sexta depois da 4ª quinta-feira de novembro */
+  const blackFriday = (ano) => somarDias(nesimo(ano, 10, 4, 4), 1);
+  const dia = (h, mes, d) => new Date(h.getFullYear(), mes, d);
+
+  /**
+   * Janela de cada data, para o ano de "hoje". A ordem é a prioridade:
+   * as datas curtas vêm antes das longas (Dia dos Namorados ganha da
+   * festa junina; Black Friday ganha do Novembro Azul).
+   */
   const JANELAS = {
     // Da sexta antes até a quarta-feira de cinzas
     carnaval: (h) => { const terca = somarDias(pascoa(h.getFullYear()), -47); return entre(h, somarDias(terca, -4), somarDias(terca, 1)); },
     // As duas semanas antes, até o domingo
     pascoa: (h) => { const p = pascoa(h.getFullYear()); return entre(h, somarDias(p, -14), p); },
-    // Junho inteiro e a "julina" até 15/07
-    junina: (h) => entre(h, new Date(h.getFullYear(), 5, 1), new Date(h.getFullYear(), 6, 15)),
-    halloween: (h) => entre(h, new Date(h.getFullYear(), 9, 24), new Date(h.getFullYear(), 9, 31)),
-    natal: (h) => entre(h, new Date(h.getFullYear(), 11, 1), new Date(h.getFullYear(), 11, 26)),
+    // 2º domingo de maio, com os 10 dias antes
+    maes: (h) => { const d = nesimo(h.getFullYear(), 4, 0, 2); return entre(h, somarDias(d, -10), d); },
+    namorados: (h) => entre(h, dia(h, 5, 5), dia(h, 5, 12)),
+    // 2º domingo de agosto, com os 10 dias antes
+    pais: (h) => { const d = nesimo(h.getFullYear(), 7, 0, 2); return entre(h, somarDias(d, -10), d); },
+    halloween: (h) => entre(h, dia(h, 9, 24), dia(h, 9, 31)),
+    // Da segunda da semana até a segunda depois (Cyber Monday)
+    "black-friday": (h) => { const s = blackFriday(h.getFullYear()); return entre(h, somarDias(s, -4), somarDias(s, 3)); },
+    natal: (h) => entre(h, dia(h, 11, 1), dia(h, 11, 26)),
     // Atravessa a virada: 27/12 a 02/01
     "ano-novo": (h) => h.getMonth() === 11 ? h.getDate() >= 27 : h.getMonth() === 0 && h.getDate() <= 2,
+    // Junho inteiro e a "julina" até 15/07
+    junina: (h) => entre(h, dia(h, 5, 1), dia(h, 6, 15)),
+    "outubro-rosa": (h) => h.getMonth() === 9,
+    "novembro-azul": (h) => h.getMonth() === 10,
   };
 
-  /** Texto e cores da faixa de cada data (contraste AA) */
+  /** Nome, texto e cores da faixa de cada data (contraste AA) */
   const FESTAS = {
-    carnaval: { texto: "É Carnaval! Confira nossos horários durante o feriado.", fundo: "#5B21B6", cor: "#FFFFFF" },
-    pascoa: { texto: "Feliz Páscoa! Aproveite a data com a gente.", fundo: "#F3E8FF", cor: "#4C1D95" },
-    junina: { texto: "Arraiá chegando! Bom São João pra todo mundo.", fundo: "#9A3412", cor: "#FFFFFF" },
-    halloween: { texto: "Semana de Halloween: doces ou travessuras?", fundo: "#1C1917", cor: "#FDBA74" },
-    natal: { texto: "Boas festas! Confira nossos horários de fim de ano.", fundo: "#14532D", cor: "#FFFFFF" },
-    "ano-novo": { texto: "Feliz Ano Novo! Que venha um ano incrível.", fundo: "#111827", cor: "#FDE68A" },
+    carnaval: { nome: "Carnaval", texto: "É Carnaval! Confira nossos horários durante o feriado.", fundo: "#5B21B6", cor: "#FFFFFF" },
+    pascoa: { nome: "Páscoa", texto: "Feliz Páscoa! Aproveite a data com a gente.", fundo: "#F3E8FF", cor: "#4C1D95" },
+    maes: { nome: "Dia das Mães", texto: "Dia das Mães chegando: um carinho pra quem cuida da gente.", fundo: "#9D174D", cor: "#FFFFFF" },
+    namorados: { nome: "Dia dos Namorados", texto: "Dia dos Namorados: celebre a dois com a gente.", fundo: "#BE123C", cor: "#FFFFFF" },
+    junina: { nome: "Festa junina", texto: "Arraiá chegando! Bom São João pra todo mundo.", fundo: "#9A3412", cor: "#FFFFFF" },
+    pais: { nome: "Dia dos Pais", texto: "Dia dos Pais chegando: um presente pra quem merece.", fundo: "#1E3A8A", cor: "#FFFFFF" },
+    "outubro-rosa": { nome: "Outubro Rosa", texto: "Outubro Rosa: cuide-se. O diagnóstico precoce salva vidas.", fundo: "#FCE7F3", cor: "#9D174D" },
+    halloween: { nome: "Halloween", texto: "Semana de Halloween: doces ou travessuras?", fundo: "#1C1917", cor: "#FDBA74" },
+    "novembro-azul": { nome: "Novembro Azul", texto: "Novembro Azul: cuidar da saúde também é coisa de homem.", fundo: "#DBEAFE", cor: "#1E3A8A" },
+    "black-friday": { nome: "Black Friday", texto: "Black Friday: aproveite as ofertas desta semana!", fundo: "#0A0A0A", cor: "#FACC15" },
+    natal: { nome: "Natal", texto: "Boas festas! Confira nossos horários de fim de ano.", fundo: "#14532D", cor: "#FFFFFF" },
+    "ano-novo": { nome: "Ano Novo", texto: "Feliz Ano Novo! Que venha um ano incrível.", fundo: "#111827", cor: "#FDE68A" },
   };
 
   const parametros = new URLSearchParams(location.search);
@@ -74,11 +103,11 @@
     const simulada = /^\d{4}-\d{2}-\d{2}$/.test(parametros.get("data") || "") ? parametros.get("data").split("-").map(Number) : null;
     const agora = simulada ? new Date(simulada[0], simulada[1] - 1, simulada[2]) : new Date();
     const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
-    return lista.find((f) => JANELAS[f](hoje)) || null;
+    return Object.keys(JANELAS).find((f) => lista.includes(f) && JANELAS[f](hoje)) || null;
   }
 
   // Exposto para os testes e para a faixa de demonstração
-  window.festas = { pascoa, festaAtiva, nomes: Object.keys(FESTAS) };
+  window.festas = { pascoa, blackFriday, nesimo, festaAtiva, nomes: Object.fromEntries(Object.entries(FESTAS).map(([k, v]) => [k, v.nome])) };
 
   const festa = festaAtiva();
   if (!festa) return;
@@ -144,21 +173,50 @@
 
     if (fechada || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Páscoa: um coelhinho atravessa a faixa pulando
-    const faixaAberta = document.querySelector(".festa-faixa");
-    if (festa === "pascoa" && faixaAberta) {
-      const coelho = document.createElement("span");
-      coelho.className = "festa-coelho";
-      coelho.setAttribute("aria-hidden", "true");
-      faixaAberta.appendChild(coelho);
+    const sorteio = (min, max) => min + Math.random() * (max - min);
+    /** Repete "criar" de 15 a 30 s, enquanto a página estiver aberta e visível */
+    function deTemposEmTempos(criar) {
+      setTimeout(function proxima() {
+        if (!document.querySelector(".festa-faixa")) return; // fechou a faixa: para
+        if (!document.hidden) criar();
+        setTimeout(proxima, sorteio(15000, 30000));
+      }, sorteio(15000, 30000));
+    }
+    /** Cria um elemento que some sozinho quando a animação acaba */
+    function passageiro(onde, classe, atraso) {
+      const el = document.createElement("span");
+      el.className = classe;
+      el.setAttribute("aria-hidden", "true");
+      el.style.setProperty("--atraso", atraso + "s");
+      el.style.setProperty("--y", sorteio(6, 32).toFixed(0) + "%");
+      el.style.setProperty("--duracao", sorteio(7, 10).toFixed(2) + "s");
+      el.addEventListener("animationend", (e) => { if (e.target === el) el.remove(); });
+      onde.appendChild(el);
     }
 
-    // Partículas (poucas, e param sozinhas): neve, confete, brilhos, faíscas da fogueira, morcegos
-    const PARTICULAS = { natal: [10, 18], carnaval: [10, 18], "ano-novo": [10, 18], junina: [8, 14], halloween: [2, 3] };
+    // Páscoa: um coelhinho atravessa a faixa pulando, e outro volta a passar de 15 a 30 s
+    const faixaAberta = document.querySelector(".festa-faixa");
+    if (festa === "pascoa" && faixaAberta) {
+      passageiro(faixaAberta, "festa-coelho", 1.4);
+      deTemposEmTempos(() => passageiro(faixaAberta, "festa-coelho", 0));
+    }
+
+    // Partículas (poucas, e param sozinhas)
+    const PARTICULAS = { natal: [10, 18], carnaval: [10, 18], "ano-novo": [10, 18], junina: [8, 14], maes: [7, 12], namorados: [7, 12], halloween: [2, 3] };
     if (!PARTICULAS[festa]) return;
     const camada = document.createElement("div");
     camada.className = "festa-particulas";
     camada.setAttribute("aria-hidden", "true");
+    document.body.appendChild(camada);
+
+    // Halloween: 2 ou 3 morcegos na primeira passada; depois, 1 de cada vez
+    if (festa === "halloween") {
+      const primeiros = PARTICULAS.halloween[innerWidth < 700 ? 0 : 1];
+      for (let i = 0; i < primeiros; i++) passageiro(camada, "festa-morcego", (i * 1.6).toFixed(1));
+      deTemposEmTempos(() => passageiro(camada, "festa-morcego", 0));
+      return;
+    }
+
     const quantas = PARTICULAS[festa][innerWidth < 700 ? 0 : 1];
     for (let i = 0; i < quantas; i++) {
       const s = document.createElement("span");
@@ -167,9 +225,7 @@
       s.style.setProperty("--duracao", (7 + ((i * 1.3) % 5)).toFixed(2) + "s");
       s.style.setProperty("--tam", (5 + (i % 4) * 2) + "px");
       s.style.setProperty("--n", String(i % 5));
-      s.style.setProperty("--y", (8 + ((i * 13) % 26)) + "%");
       camada.appendChild(s);
     }
-    document.body.appendChild(camada);
   });
 })();

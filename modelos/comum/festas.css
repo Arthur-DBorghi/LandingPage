@@ -51,6 +51,12 @@
 [data-festa="pascoa"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cellipse cx='44' cy='86' rx='26' ry='34' fill='%23C4B5FD'/%3E%3Cpath d='M20 80 l8 -6 8 6 8 -6 8 6 8 -6 8 6' stroke='%236D28D9' stroke-width='3' fill='none'/%3E%3Cpath d='M22 98 H66' stroke='%23FDE68A' stroke-width='5'/%3E%3Cellipse cx='98' cy='96' rx='22' ry='29' fill='%23FDE68A'/%3E%3Ccircle cx='90' cy='88' r='4' fill='%23F472B6'/%3E%3Ccircle cx='104' cy='100' r='4' fill='%23F472B6'/%3E%3Ccircle cx='96' cy='110' r='3.5' fill='%2334D399'/%3E%3Ccircle cx='108' cy='84' r='3.5' fill='%2334D399'/%3E%3Cellipse cx='76' cy='44' rx='17' ry='22' fill='%23A7F3D0'/%3E%3Cpath d='M60 40 Q76 34 92 40 M60 50 Q76 44 92 50' stroke='%23059669' stroke-width='2.5' fill='none'/%3E%3Cpath d='M10 128 Q30 112 40 128 Q56 112 70 128 Q86 112 100 128 Q114 112 130 128' stroke='%2386EFAC' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
 [data-festa="junina"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 6 L104 42 L94 98 L46 98 L36 42Z' fill='%23DC2626'/%3E%3Cpath d='M70 6 L86 42 L82 98 L58 98 L54 42Z' fill='%23FACC15'/%3E%3Cpath d='M70 6 L74 42 L72 98 L68 98 L66 42Z' fill='%232563EB'/%3E%3Cpath d='M36 42 H104' stroke='%237C2D12' stroke-width='2'/%3E%3Cpath d='M50 98 H90 L84 108 H56Z' fill='%237C2D12'/%3E%3Cpath d='M70 108 Q62 122 70 134 Q78 122 70 108Z' fill='%23F97316'/%3E%3Cpath d='M70 116 Q66 124 70 130 Q74 124 70 116Z' fill='%23FDE047'/%3E%3C/svg%3E"); }
 [data-festa="halloween"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M66 70 Q64 58 72 52' stroke='%2315803D' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='54' cy='100' rx='24' ry='30' fill='%23EA580C'/%3E%3Cellipse cx='86' cy='100' rx='24' ry='30' fill='%23EA580C'/%3E%3Cellipse cx='70' cy='100' rx='18' ry='32' fill='%23F97316'/%3E%3Cpath d='M54 92 l8 -10 8 10z M78 92 l8 -10 8 10z' fill='%231C1917'/%3E%3Cpath d='M50 110 Q70 126 92 110 l-6 6 -5 -5 -5 6 -6 -6 -5 6 -5 -6z' fill='%231C1917'/%3E%3Cpath d='M92 26 Q100 18 108 24 Q112 16 116 24 Q124 18 132 26 Q122 28 118 36 Q114 30 112 36 Q108 30 104 36 Q100 28 92 26Z' fill='%236D28D9'/%3E%3Cpath d='M14 40 Q20 34 26 38 Q29 32 32 38 Q38 34 44 40 Q36 42 33 48 Q30 44 29 48 Q26 44 23 48 Q20 42 14 40Z' fill='%236D28D9' opacity='.8'/%3E%3C/svg%3E"); }
+[data-festa="maes"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 132 L48 66 M70 132 L72 58 M70 132 L96 70' stroke='%2315803D' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M58 100 Q44 92 40 102 Q52 108 62 104Z M82 98 Q96 88 100 98 Q88 106 78 102Z' fill='%2322C55E'/%3E%3Ccircle cx='59.0' cy='58.0' r='9.8' fill='%23F472B6'/%3E%3Ccircle cx='50.0' cy='70.4' r='9.8' fill='%23F472B6'/%3E%3Ccircle cx='35.5' cy='65.6' r='9.8' fill='%23F472B6'/%3E%3Ccircle cx='35.5' cy='50.4' r='9.8' fill='%23F472B6'/%3E%3Ccircle cx='50.0' cy='45.6' r='9.8' fill='%23F472B6'/%3E%3Ccircle cx='46' cy='58' r='7.8' fill='%23FDE047'/%3E%3Ccircle cx='88.0' cy='44.0' r='11.2' fill='%23E11D48'/%3E%3Ccircle cx='77.6' cy='58.3' r='11.2' fill='%23E11D48'/%3E%3Ccircle cx='60.9' cy='52.8' r='11.2' fill='%23E11D48'/%3E%3Ccircle cx='60.9' cy='35.2' r='11.2' fill='%23E11D48'/%3E%3Ccircle cx='77.6' cy='29.7' r='11.2' fill='%23E11D48'/%3E%3Ccircle cx='73' cy='44' r='9.0' fill='%23FDE047'/%3E%3Ccircle cx='111.0' cy='64.0' r='9.0' fill='%23C084FC'/%3E%3Ccircle cx='102.7' cy='75.4' r='9.0' fill='%23C084FC'/%3E%3Ccircle cx='89.3' cy='71.1' r='9.0' fill='%23C084FC'/%3E%3Ccircle cx='89.3' cy='56.9' r='9.0' fill='%23C084FC'/%3E%3Ccircle cx='102.7' cy='52.6' r='9.0' fill='%23C084FC'/%3E%3Ccircle cx='99' cy='64' r='7.2' fill='%23FDE047'/%3E%3Cpath d='M50 118 H90 L84 134 H56Z' fill='%23FBCFE8'/%3E%3Cpath d='M0 -6 C0 -14 -12 -16 -12 -6 C-12 4 0 12 0 12 C0 12 12 4 12 -6 C12 -16 0 -14 0 -6Z' fill='%23E11D48' transform='translate(118 22) scale(.9)'/%3E%3C/svg%3E"); }
+[data-festa="namorados"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M0 -6 C0 -14 -12 -16 -12 -6 C-12 4 0 12 0 12 C0 12 12 4 12 -6 C12 -16 0 -14 0 -6Z' fill='%23FB7185' transform='translate(84 66) scale(3.4)'/%3E%3Cpath d='M0 -6 C0 -14 -12 -16 -12 -6 C-12 4 0 12 0 12 C0 12 12 4 12 -6 C12 -16 0 -14 0 -6Z' fill='%23E11D48' transform='translate(56 76) scale(3.6)'/%3E%3Cpath d='M0 -6 C0 -14 -12 -16 -12 -6 C-12 4 0 12 0 12 C0 12 12 4 12 -6 C12 -16 0 -14 0 -6Z' fill='%23FDA4AF' transform='translate(118 24) scale(1)'/%3E%3Cpath d='M20 30 l4 -8 4 8 -4 8z' fill='%23FDA4AF'/%3E%3C/svg%3E"); }
+[data-festa="pais"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M54 10 H86 L80 30 H60Z' fill='%231E3A8A'/%3E%3Cpath d='M60 30 H80 L94 104 L70 132 L46 104Z' fill='%232563EB'/%3E%3Cpath d='M57 46 L83 40 M54 64 L87 56 M50 84 L90 74 M48 102 L92 92' stroke='%2393C5FD' stroke-width='4'/%3E%3Cpath d='M10 120 Q18 108 30 114 Q36 106 42 114 Q54 108 62 120 Q50 118 42 124 Q36 118 30 124 Q22 118 10 120Z' fill='%2344403C'/%3E%3C/svg%3E"); }
+[data-festa="black-friday"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 4 L70 30' stroke='%23A3A3A3' stroke-width='2'/%3E%3Cpath d='M50 30 H90 L104 48 V128 H36 V48Z' fill='%23FACC15' stroke='%230A0A0A' stroke-width='3'/%3E%3Ccircle cx='70' cy='46' r='6' fill='%230A0A0A'/%3E%3Ctext x='70' y='104' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='44' fill='%230A0A0A'%3E%%3C/text%3E%3C/svg%3E"); }
+[data-festa="outubro-rosa"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 14 C48 14 44 40 58 60 L32 112 L48 120 L70 78 L92 120 L108 112 L82 60 C96 40 92 14 70 14Z M70 28 C82 28 84 44 76 54 L70 62 L64 54 C56 44 58 28 70 28Z' fill='%23EC4899' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+[data-festa="novembro-azul"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 14 C48 14 44 40 58 60 L32 112 L48 120 L70 78 L92 120 L108 112 L82 60 C96 40 92 14 70 14Z M70 28 C82 28 84 44 76 54 L70 62 L64 54 C56 44 58 28 70 28Z' fill='%232563EB' fill-rule='evenodd'/%3E%3Cpath d='M44 132 Q52 122 62 128 Q66 122 70 128 Q74 122 78 128 Q88 122 96 132 Q84 132 76 136 Q70 132 64 136 Q56 132 44 132Z' fill='%231E3A8A'/%3E%3C/svg%3E"); }
 
 /* Partículas: neve, confete e brilhos (2 ciclos e param) */
 .festa-particulas {
@@ -133,7 +139,7 @@
 }
 @keyframes festa-vento { from { transform: scaleY(0.92); } to { transform: scaleY(1.08); } }
 
-/* Páscoa: coelhinho que atravessa a faixa pulando, uma vez */
+/* Páscoa: coelhinho que atravessa a faixa pulando (de novo a cada 15-30 s) */
 [data-festa="pascoa"] .festa-faixa { overflow: hidden; }
 .festa-coelho {
   position: absolute;
@@ -142,14 +148,14 @@
   width: 34px;
   height: 30px;
   pointer-events: none;
-  animation: festa-atravessar 7s linear 1.4s 1 both;
+  animation: festa-atravessar 7s linear var(--atraso, 0s) 1 both;
 }
 .festa-coelho::before {
   content: "";
   position: absolute;
   inset: 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cellipse cx='15' cy='21' rx='10' ry='7.5' fill='%23fff' stroke='%237C3AED' stroke-width='1.4'/%3E%3Ccircle cx='5' cy='19' r='2.6' fill='%23fff' stroke='%237C3AED' stroke-width='1.2'/%3E%3Ccircle cx='25' cy='14' r='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.4'/%3E%3Cellipse cx='23' cy='5' rx='2.2' ry='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.3' transform='rotate(-12 23 5)'/%3E%3Cellipse cx='28' cy='5.5' rx='2.2' ry='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.3' transform='rotate(14 28 5.5)'/%3E%3Ccircle cx='27' cy='13' r='1' fill='%234C1D95'/%3E%3Ccircle cx='30.6' cy='15.4' r='.9' fill='%23F472B6'/%3E%3C/svg%3E") no-repeat center / contain;
-  animation: festa-pulo 0.5s ease-in-out 1.4s 14 alternate both;
+  animation: festa-pulo 0.5s ease-in-out var(--atraso, 0s) 14 alternate both;
 }
 @keyframes festa-atravessar { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 90px)); } }
 @keyframes festa-pulo { from { transform: translateY(0); } to { transform: translateY(-11px) rotate(-6deg); } }
@@ -172,15 +178,15 @@
   100% { transform: translate3d(calc((var(--n) - 2) * 14px), -60vh, 0); opacity: 0; }
 }
 
-/* Halloween: morcegos atravessando a tela, uma vez */
-[data-festa="halloween"] .festa-particulas span {
+/* Halloween: morcegos atravessando a tela (2 ou 3 de início, depois 1 a cada 15-30 s) */
+[data-festa="halloween"] .festa-particulas .festa-morcego {
   top: var(--y);
   left: -60px;
   width: 44px;
   height: 22px;
   animation: festa-voar var(--duracao) linear var(--atraso) 1 both;
 }
-[data-festa="halloween"] .festa-particulas span::before {
+[data-festa="halloween"] .festa-particulas .festa-morcego::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -198,4 +204,42 @@
 
 @media (prefers-reduced-motion: reduce) {
   .festa-coelho { display: none; }
+}
+
+
+/* ---------- Datas comerciais e campanhas ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-festa="maes"] .festa-enfeite { transform-origin: 50% 100%; animation: festa-balancar 3s ease-in-out 0.6s 6 alternate both; }
+  [data-festa="namorados"] .festa-enfeite { animation: festa-batimento 1.4s ease-in-out 0.6s 5 both; }
+  [data-festa="pais"] .festa-enfeite { transform-origin: 50% 0; animation: festa-balancar 2.6s ease-in-out 0.6s 6 alternate both; }
+  [data-festa="black-friday"] .festa-enfeite { transform-origin: 50% 0; animation: festa-balancar 1.8s ease-in-out 0.4s 8 alternate both; }
+  [data-festa="outubro-rosa"] .festa-enfeite,
+  [data-festa="novembro-azul"] .festa-enfeite { animation: festa-pulsar 2.4s ease-in-out 0.6s 4 alternate both; }
+}
+@keyframes festa-batimento {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.1); } 24% { transform: scale(0.97); } 32% { transform: scale(1.06); }
+}
+
+/* Dia das Mães: pétalas caindo */
+[data-festa="maes"] .festa-particulas span {
+  width: calc(var(--tam) * 2.2);
+  height: calc(var(--tam) * 1.3);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cellipse cx='10' cy='6' rx='9' ry='5' fill='%23F9A8D4'/%3E%3Cpath d='M2 6 Q10 3 18 6' stroke='%23EC4899' stroke-width='.8' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.9;
+}
+/* Dia dos Namorados: coraçõezinhos subindo */
+[data-festa="namorados"] .festa-particulas span {
+  top: auto;
+  bottom: -16px;
+  width: calc(var(--tam) * 1.8);
+  height: calc(var(--tam) * 1.8);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -17 26 30'%3E%3Cpath d='M0 -6 C0 -14 -12 -16 -12 -6 C-12 4 0 12 0 12 C0 12 12 4 12 -6 C12 -16 0 -14 0 -6Z' fill='%23F43F5E'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation-name: festa-subir;
+  animation-timing-function: ease-out;
+}
+/* Black Friday: faixa com listras diagonais discretas */
+[data-festa="black-friday"] .festa-faixa {
+  background-image: repeating-linear-gradient(135deg, rgba(250, 204, 21, 0.1) 0 12px, transparent 12px 24px);
+  background-size: auto;
 }

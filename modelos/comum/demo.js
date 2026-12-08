@@ -57,12 +57,11 @@
 
   // Seletor de data comemorativa (só nas vitrines): recarrega com ?festa=
   if (window.festas) {
-    const NOMES = { carnaval: "Carnaval", pascoa: "Páscoa", junina: "Festa junina", halloween: "Halloween", natal: "Natal", "ano-novo": "Ano Novo" };
     const atual = document.documentElement.dataset.festa || "nenhuma";
     const rotulo = document.createElement("label");
     rotulo.className = "demo-festa";
     rotulo.innerHTML = '<span>Data comemorativa</span><select><option value="nenhuma">Nenhuma</option>' +
-      window.festas.nomes.map((f) => '<option value="' + f + '">' + NOMES[f] + "</option>").join("") + "</select>";
+      Object.entries(window.festas.nomes).map(([f, nome]) => '<option value="' + f + '">' + nome + "</option>").join("") + "</select>";
     const escolha = rotulo.querySelector("select");
     escolha.value = atual;
     escolha.addEventListener("change", () => {
