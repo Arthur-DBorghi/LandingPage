@@ -11,8 +11,14 @@
   <link rel="stylesheet" href="../comum/demo.css" />
   <link rel="stylesheet" href="../comum/animacoes.css" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Datas comemorativas: o clima de cada uma liga sozinho na data (ver festas.js) -->
+  <meta name="festas" content="carnaval,pascoa,junina,halloween,natal,ano-novo" />
+  <meta name="festa-natal" content="Natal no tatame: matrícula em dezembro com kimono de presente" />
+  <link rel="stylesheet" href="../comum/festas.css" media="not all" id="festas-css" />
 </head>
 <body data-modelo="jiujitsu">
+
+  <script src="../comum/festas.js"></script>
 
   <!-- Faixa de demonstração: carregada logo no início (sem defer) para não empurrar a página depois de aparecer -->
   <script src="../comum/demo.js"></script>

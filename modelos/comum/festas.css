@@ -1,0 +1,108 @@
+/* ==========================================================
+   Datas comemorativas: enfeites, faixa e partículas.
+   Só passa a valer quando o festas.js liga uma data
+   (o <link> entra com media="not all" e vira "all").
+   As cores e o tamanho da faixa ficam no festas.js, para a
+   faixa já aparecer certa antes deste arquivo chegar.
+   Gerado por um script a partir dos desenhos em SVG.
+   ========================================================== */
+
+/* Padrão discreto no fundo da faixa */
+.festa-faixa { background-repeat: repeat; background-size: 60px 44px; }
+[data-festa="natal"] .festa-faixa { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Ccircle cx='8' cy='10' r='1.6' fill='%23fff' opacity='.5'/%3E%3Ccircle cx='34' cy='30' r='2' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='52' cy='8' r='1.2' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='20' cy='38' r='1' fill='%23fff' opacity='.5'/%3E%3C/svg%3E"); }
+[data-festa="carnaval"] .festa-faixa { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Crect x='6' y='8' width='5' height='3' fill='%23FDE68A' opacity='.7' transform='rotate(20 6 8)'/%3E%3Crect x='34' y='28' width='5' height='3' fill='%2367E8F9' opacity='.7' transform='rotate(-30 34 28)'/%3E%3Ccircle cx='50' cy='10' r='2' fill='%23F9A8D4' opacity='.8'/%3E%3Ccircle cx='18' cy='36' r='1.6' fill='%2386EFAC' opacity='.8'/%3E%3C/svg%3E"); }
+[data-festa="ano-novo"] .festa-faixa { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M10 6 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z' fill='%23FDE68A' opacity='.55'/%3E%3Cpath d='M44 26 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z' fill='%23E5E7EB' opacity='.5'/%3E%3C/svg%3E"); }
+[data-festa="pascoa"] .festa-faixa { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cellipse cx='10' cy='12' rx='3' ry='4' fill='%23C4B5FD' opacity='.7'/%3E%3Cellipse cx='42' cy='30' rx='3' ry='4' fill='%23A7F3D0'/%3E%3C/svg%3E"); }
+[data-festa="halloween"] .festa-faixa { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Ccircle cx='10' cy='12' r='1.4' fill='%23FDBA74' opacity='.5'/%3E%3Ccircle cx='44' cy='32' r='1.1' fill='%23C4B5FD' opacity='.6'/%3E%3C/svg%3E"); }
+
+/* Festa junina: varal de bandeirinhas pendurado embaixo da faixa */
+[data-festa="junina"] .festa-faixa::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18'%3E%3Cpath d='M0 1.5 H64' stroke='%237C2D12' stroke-width='1.2'/%3E%3Cpath d='M3 1.5 H17 V16 L10 11 L3 16Z' fill='%23DC2626'/%3E%3Cpath d='M24 1.5 H38 V16 L31 11 L24 16Z' fill='%23FACC15'/%3E%3Cpath d='M45 1.5 H59 V16 L52 11 L45 16Z' fill='%232563EB'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 18px;
+  pointer-events: none;
+}
+
+/* Enfeite no canto da primeira seção */
+[data-festa] .hero,
+[data-festa] .cabecalho-pagina { position: relative; }
+.festa-enfeite {
+  position: absolute;
+  top: 10px;
+  right: clamp(8px, 3vw, 40px);
+  z-index: 2;
+  width: clamp(76px, 9vw, 124px);
+  aspect-ratio: 1;
+  background: no-repeat center / contain;
+  pointer-events: none;
+}
+.cabecalho-pagina .festa-enfeite { top: auto; bottom: 8px; }
+/* No celular o enfeite desce para o canto de baixo, longe do título */
+@media (max-width: 700px) {
+  .festa-enfeite { top: auto; bottom: 6px; right: 6px; width: 64px; }
+}
+[data-festa="natal"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M0 6 Q70 22 140 4' stroke='%231F6F43' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 9 l-7 9 M10 9 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M28 13 l-7 9 M28 13 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M46 15 l-7 9 M46 15 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M64 16 l-7 9 M64 16 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M82 15 l-7 9 M82 15 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M100 12 l-7 9 M100 12 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M118 9 l-7 9 M118 9 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M134 6 l-7 9 M134 6 l7 9' stroke='%232E8B57' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M30 0 V55' stroke='%238B7355' stroke-width='1.5'/%3E%3Crect x='26' y='50' width='8' height='6' rx='1.5' fill='%23C9A227'/%3E%3Ccircle cx='30' cy='70' r='15' fill='%23C0262D'/%3E%3Cpath d='M18 70 Q30 76 42 70' stroke='%23F4C2C2' stroke-width='2' fill='none' opacity='.8'/%3E%3Ccircle cx='25.0' cy='65.0' r='3.8' fill='%23fff' opacity='.55'/%3E%3Cpath d='M72 0 V86' stroke='%238B7355' stroke-width='1.5'/%3E%3Crect x='68' y='81' width='8' height='6' rx='1.5' fill='%23C9A227'/%3E%3Ccircle cx='72' cy='104' r='18' fill='%23C9A227'/%3E%3Cpath d='M57 104 Q72 110 87 104' stroke='%23FFF3C4' stroke-width='2' fill='none' opacity='.8'/%3E%3Ccircle cx='66.0' cy='98.0' r='4.5' fill='%23fff' opacity='.55'/%3E%3Cpath d='M112 0 V47' stroke='%238B7355' stroke-width='1.5'/%3E%3Crect x='108' y='42' width='8' height='6' rx='1.5' fill='%23C9A227'/%3E%3Ccircle cx='112' cy='60' r='13' fill='%231F6F43'/%3E%3Cpath d='M102 60 Q112 66 122 60' stroke='%23B7E4C7' stroke-width='2' fill='none' opacity='.8'/%3E%3Ccircle cx='107.7' cy='55.7' r='3.2' fill='%23fff' opacity='.55'/%3E%3Cpath d='M72 2 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z' fill='%23F5C542'/%3E%3C/svg%3E"); }
+[data-festa="ano-novo"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M58.0 52.0 L82.0 52.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='87.0' cy='52.0' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M56.7 57.0 L77.4 69.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='81.8' cy='71.5' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M53.0 60.7 L65.0 81.4' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='67.5' cy='85.8' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M48.0 62.0 L48.0 86.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='48.0' cy='91.0' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M43.0 60.7 L31.0 81.4' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='28.5' cy='85.8' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M39.3 57.0 L18.6 69.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14.2' cy='71.5' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M38.0 52.0 L14.0 52.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='9.0' cy='52.0' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M39.3 47.0 L18.6 35.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14.2' cy='32.5' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M43.0 43.3 L31.0 22.6' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='28.5' cy='18.2' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M48.0 42.0 L48.0 18.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='48.0' cy='13.0' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M53.0 43.3 L65.0 22.6' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='67.5' cy='18.2' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M56.7 47.0 L77.4 35.0' stroke='%23D4A017' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='81.8' cy='32.5' r='2.1' fill='%23D4A017'/%3E%3Cpath d='M110.0 92.0 L126.0 92.0' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='131.0' cy='92.0' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M108.9 95.5 L121.8 104.9' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='125.8' cy='107.9' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M105.9 97.7 L110.8 112.9' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='112.3' cy='117.7' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M102.1 97.7 L97.2 112.9' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='95.7' cy='117.7' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M99.1 95.5 L86.2 104.9' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='82.2' cy='107.9' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M98.0 92.0 L82.0 92.0' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='77.0' cy='92.0' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M99.1 88.5 L86.2 79.1' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='82.2' cy='76.1' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M102.1 86.3 L97.2 71.1' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='95.7' cy='66.3' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M105.9 86.3 L110.8 71.1' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='112.3' cy='66.3' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M108.9 88.5 L121.8 79.1' stroke='%239CA3AF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='125.8' cy='76.1' r='1.8' fill='%239CA3AF'/%3E%3Cpath d='M112.0 30.0 L120.0 30.0' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='125.0' cy='30.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M110.8 32.8 L116.5 38.5' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='120.0' cy='42.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M108.0 34.0 L108.0 42.0' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='108.0' cy='47.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M105.2 32.8 L99.5 38.5' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='96.0' cy='42.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M104.0 30.0 L96.0 30.0' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='91.0' cy='30.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M105.2 27.2 L99.5 21.5' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='96.0' cy='18.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M108.0 26.0 L108.0 18.0' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='108.0' cy='13.0' r='1.4' fill='%23F59E0B'/%3E%3Cpath d='M110.8 27.2 L116.5 21.5' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='120.0' cy='18.0' r='1.4' fill='%23F59E0B'/%3E%3C/svg%3E"); }
+[data-festa="carnaval"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M6 110 C30 90 20 70 44 60 S60 30 84 34' stroke='%23EC4899' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 136 C60 116 56 100 80 96 S104 76 128 84' stroke='%2306B6D4' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 52 Q70 30 120 52 Q118 84 92 86 Q78 86 70 74 Q62 86 48 86 Q22 84 20 52Z' fill='%237C3AED'/%3E%3Cellipse cx='48' cy='62' rx='11' ry='7' fill='%23FDE68A'/%3E%3Cellipse cx='92' cy='62' rx='11' ry='7' fill='%23FDE68A'/%3E%3Cpath d='M108 44 Q122 14 134 8 Q124 30 116 46Z' fill='%23F59E0B'/%3E%3Cpath d='M100 42 Q104 10 116 0 Q112 26 108 44Z' fill='%23EC4899'/%3E%3Crect x='14' y='20' width='7' height='4' rx='1' fill='%23F59E0B' transform='rotate(20 14 20)'/%3E%3Crect x='60' y='112' width='7' height='4' rx='1' fill='%2322C55E' transform='rotate(-30 60 112)'/%3E%3Crect x='122' y='118' width='7' height='4' rx='1' fill='%23EC4899' transform='rotate(40 122 118)'/%3E%3Crect x='30' y='124' width='7' height='4' rx='1' fill='%237C3AED' transform='rotate(10 30 124)'/%3E%3Crect x='86' y='12' width='7' height='4' rx='1' fill='%2306B6D4' transform='rotate(-20 86 12)'/%3E%3C/svg%3E"); }
+[data-festa="pascoa"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cellipse cx='44' cy='86' rx='26' ry='34' fill='%23C4B5FD'/%3E%3Cpath d='M20 80 l8 -6 8 6 8 -6 8 6 8 -6 8 6' stroke='%236D28D9' stroke-width='3' fill='none'/%3E%3Cpath d='M22 98 H66' stroke='%23FDE68A' stroke-width='5'/%3E%3Cellipse cx='98' cy='96' rx='22' ry='29' fill='%23FDE68A'/%3E%3Ccircle cx='90' cy='88' r='4' fill='%23F472B6'/%3E%3Ccircle cx='104' cy='100' r='4' fill='%23F472B6'/%3E%3Ccircle cx='96' cy='110' r='3.5' fill='%2334D399'/%3E%3Ccircle cx='108' cy='84' r='3.5' fill='%2334D399'/%3E%3Cellipse cx='76' cy='44' rx='17' ry='22' fill='%23A7F3D0'/%3E%3Cpath d='M60 40 Q76 34 92 40 M60 50 Q76 44 92 50' stroke='%23059669' stroke-width='2.5' fill='none'/%3E%3Cpath d='M10 128 Q30 112 40 128 Q56 112 70 128 Q86 112 100 128 Q114 112 130 128' stroke='%2386EFAC' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
+[data-festa="junina"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 6 L104 42 L94 98 L46 98 L36 42Z' fill='%23DC2626'/%3E%3Cpath d='M70 6 L86 42 L82 98 L58 98 L54 42Z' fill='%23FACC15'/%3E%3Cpath d='M70 6 L74 42 L72 98 L68 98 L66 42Z' fill='%232563EB'/%3E%3Cpath d='M36 42 H104' stroke='%237C2D12' stroke-width='2'/%3E%3Cpath d='M50 98 H90 L84 108 H56Z' fill='%237C2D12'/%3E%3Cpath d='M70 108 Q62 122 70 134 Q78 122 70 108Z' fill='%23F97316'/%3E%3Cpath d='M70 116 Q66 124 70 130 Q74 124 70 116Z' fill='%23FDE047'/%3E%3C/svg%3E"); }
+[data-festa="halloween"] .festa-enfeite { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M66 70 Q64 58 72 52' stroke='%2315803D' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='54' cy='100' rx='24' ry='30' fill='%23EA580C'/%3E%3Cellipse cx='86' cy='100' rx='24' ry='30' fill='%23EA580C'/%3E%3Cellipse cx='70' cy='100' rx='18' ry='32' fill='%23F97316'/%3E%3Cpath d='M54 92 l8 -10 8 10z M78 92 l8 -10 8 10z' fill='%231C1917'/%3E%3Cpath d='M50 110 Q70 126 92 110 l-6 6 -5 -5 -5 6 -6 -6 -5 6 -5 -6z' fill='%231C1917'/%3E%3Cpath d='M92 26 Q100 18 108 24 Q112 16 116 24 Q124 18 132 26 Q122 28 118 36 Q114 30 112 36 Q108 30 104 36 Q100 28 92 26Z' fill='%236D28D9'/%3E%3Cpath d='M14 40 Q20 34 26 38 Q29 32 32 38 Q38 34 44 40 Q36 42 33 48 Q30 44 29 48 Q26 44 23 48 Q20 42 14 40Z' fill='%236D28D9' opacity='.8'/%3E%3C/svg%3E"); }
+
+/* Partículas: neve, confete e brilhos (2 ciclos e param) */
+.festa-particulas {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+.festa-particulas span {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--tam);
+  height: var(--tam);
+  animation: festa-cair var(--duracao) linear var(--atraso) 2 both;
+}
+[data-festa="natal"] .festa-particulas span {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.45);
+  opacity: 0.9;
+}
+[data-festa="carnaval"] .festa-particulas span { height: calc(var(--tam) * 0.55); border-radius: 1px; }
+[data-festa="carnaval"] .festa-particulas span:nth-child(5n + 1) { background: #EC4899; }
+[data-festa="carnaval"] .festa-particulas span:nth-child(5n + 2) { background: #F59E0B; }
+[data-festa="carnaval"] .festa-particulas span:nth-child(5n + 3) { background: #06B6D4; }
+[data-festa="carnaval"] .festa-particulas span:nth-child(5n + 4) { background: #22C55E; }
+[data-festa="carnaval"] .festa-particulas span:nth-child(5n + 5) { background: #7C3AED; }
+[data-festa="ano-novo"] .festa-particulas span {
+  top: calc(var(--n) * 17% + 6%);
+  width: calc(var(--tam) * 1.8);
+  height: calc(var(--tam) * 1.8);
+  background: #D4A017;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation-name: festa-brilhar;
+  animation-duration: 2.4s;
+  animation-iteration-count: 3;
+}
+
+@keyframes festa-cair {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(40px, 110vh, 0) rotate(320deg); }
+}
+@keyframes festa-brilhar {
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 0.95; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festa-particulas { display: none; }
+}
+@media print {
+  .festa-faixa, .festa-enfeite, .festa-particulas { display: none !important; }
+}

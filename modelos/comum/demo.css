@@ -33,6 +33,16 @@
   white-space: nowrap;
 }
 
+.demo-faixa .demo-festa { display: inline-flex; align-items: center; gap: 6px; color: #cfd2ff; }
+.demo-faixa .demo-festa select {
+  padding: 4px 8px;
+  border: 1px solid #3a3a5c;
+  border-radius: 999px;
+  background: #16162b;
+  color: #fff;
+  font: inherit;
+}
+
 .demo-faixa .voltar {
   background: none;
   padding: 0;

@@ -30,14 +30,19 @@
   } else if (fundo === "normal") {
     delete document.body.dataset.fundo;
   }
-  if (fundo === "fixo" || fundo === "normal") {
-    // Mantém a escolha ao trocar de página no site completo
+  // Mantém as escolhas de teste (?fundo, ?festa, ?data) ao trocar de página no site completo
+  const manter = new URLSearchParams();
+  for (const nome of ["fundo", "festa", "data"]) {
+    const valor = new URLSearchParams(location.search).get(nome);
+    if (valor) manter.set(nome, valor);
+  }
+  if (String(manter)) {
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('a[href]').forEach((a) => {
         const href = a.getAttribute("href");
         if (!/^[\w-]+\.html(#.*)?$/.test(href)) return;
         const [pagina, ancora] = href.split("#");
-        a.setAttribute("href", pagina + "?fundo=" + fundo + (ancora ? "#" + ancora : ""));
+        a.setAttribute("href", pagina + "?" + manter + (ancora ? "#" + ancora : ""));
       });
     });
   }
@@ -49,6 +54,25 @@
     '<span><strong>Modelo de demonstração</strong> · negócio fictício, criado por Arthur Borghi</span>' +
     '<a href="' + linkOrcamento + '">Quero uma página assim</a>' +
     '<a class="voltar" href="../../index.html#portfolio">ver outros modelos</a>';
+
+  // Seletor de data comemorativa (só nas vitrines): recarrega com ?festa=
+  if (window.festas) {
+    const NOMES = { carnaval: "Carnaval", pascoa: "Páscoa", junina: "Festa junina", halloween: "Halloween", natal: "Natal", "ano-novo": "Ano Novo" };
+    const atual = document.documentElement.dataset.festa || "nenhuma";
+    const rotulo = document.createElement("label");
+    rotulo.className = "demo-festa";
+    rotulo.innerHTML = '<span>Data comemorativa</span><select><option value="nenhuma">Nenhuma</option>' +
+      window.festas.nomes.map((f) => '<option value="' + f + '">' + NOMES[f] + "</option>").join("") + "</select>";
+    const escolha = rotulo.querySelector("select");
+    escolha.value = atual;
+    escolha.addEventListener("change", () => {
+      const url = new URL(location.href);
+      url.searchParams.set("festa", escolha.value);
+      try { sessionStorage.removeItem("festa-fechada"); } catch (e) { /* sem problema */ }
+      location.href = url.href;
+    });
+    faixa.appendChild(rotulo);
+  }
   document.body.prepend(faixa);
 
   // ---------- Janela do WhatsApp ----------
