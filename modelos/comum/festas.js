@@ -142,13 +142,24 @@
       topo.prepend(enfeite);
     }
 
-    // Neve, confete ou brilhos: poucas partículas, só 2 ciclos, nunca com "reduzir movimento"
-    const comParticulas = { natal: 1, carnaval: 1, "ano-novo": 1 };
-    if (fechada || !comParticulas[festa] || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (fechada || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Páscoa: um coelhinho atravessa a faixa pulando
+    const faixaAberta = document.querySelector(".festa-faixa");
+    if (festa === "pascoa" && faixaAberta) {
+      const coelho = document.createElement("span");
+      coelho.className = "festa-coelho";
+      coelho.setAttribute("aria-hidden", "true");
+      faixaAberta.appendChild(coelho);
+    }
+
+    // Partículas (poucas, e param sozinhas): neve, confete, brilhos, faíscas da fogueira, morcegos
+    const PARTICULAS = { natal: [10, 18], carnaval: [10, 18], "ano-novo": [10, 18], junina: [8, 14], halloween: [2, 3] };
+    if (!PARTICULAS[festa]) return;
     const camada = document.createElement("div");
     camada.className = "festa-particulas";
     camada.setAttribute("aria-hidden", "true");
-    const quantas = innerWidth < 700 ? 10 : 18;
+    const quantas = PARTICULAS[festa][innerWidth < 700 ? 0 : 1];
     for (let i = 0; i < quantas; i++) {
       const s = document.createElement("span");
       s.style.setProperty("--x", ((i * 61) % 100) + "%");
@@ -156,6 +167,7 @@
       s.style.setProperty("--duracao", (7 + ((i * 1.3) % 5)).toFixed(2) + "s");
       s.style.setProperty("--tam", (5 + (i % 4) * 2) + "px");
       s.style.setProperty("--n", String(i % 5));
+      s.style.setProperty("--y", (8 + ((i * 13) % 26)) + "%");
       camada.appendChild(s);
     }
     document.body.appendChild(camada);

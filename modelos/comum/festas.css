@@ -21,9 +21,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 100%;
-  height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18'%3E%3Cpath d='M0 1.5 H64' stroke='%237C2D12' stroke-width='1.2'/%3E%3Cpath d='M3 1.5 H17 V16 L10 11 L3 16Z' fill='%23DC2626'/%3E%3Cpath d='M24 1.5 H38 V16 L31 11 L24 16Z' fill='%23FACC15'/%3E%3Cpath d='M45 1.5 H59 V16 L52 11 L45 16Z' fill='%232563EB'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 18px;
+  top: calc(100% - 1px);
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34'%3E%3Cpath d='M0 2 Q100 26 200 2' stroke='%237C2D12' stroke-width='1.3' fill='none'/%3E%3Cpath d='M9.0 5.5 h14 v15 l-7 -5 l-7 5z' fill='%23DC2626' transform='rotate(11.4 16.0 5.5)'/%3E%3Cpath d='M41.0 10.8 h14 v15 l-7 -5 l-7 5z' fill='%23FACC15' transform='rotate(7.1 48.0 10.8)'/%3E%3Cpath d='M73.0 13.5 h14 v15 l-7 -5 l-7 5z' fill='%232563EB' transform='rotate(2.7 80.0 13.5)'/%3E%3Cpath d='M105.0 13.8 h14 v15 l-7 -5 l-7 5z' fill='%2316A34A' transform='rotate(-1.6 112.0 13.8)'/%3E%3Cpath d='M137.0 11.7 h14 v15 l-7 -5 l-7 5z' fill='%23F97316' transform='rotate(-6.0 144.0 11.7)'/%3E%3Cpath d='M169.0 7.1 h14 v15 l-7 -5 l-7 5z' fill='%239333EA' transform='rotate(-10.3 176.0 7.1)'/%3E%3C/svg%3E") repeat-x 0 0 / 180px 30px;
   pointer-events: none;
 }
 
@@ -105,4 +105,97 @@
 }
 @media print {
   .festa-faixa, .festa-enfeite, .festa-particulas { display: none !important; }
+}
+
+
+/* ---------- Vida nos enfeites (só sem "reduzir movimento") ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-festa="natal"] .festa-enfeite { transform-origin: 50% 0; animation: festa-balancar 2.8s ease-in-out 0.6s 6 alternate both; }
+  [data-festa="ano-novo"] .festa-enfeite { animation: festa-pulsar 1.6s ease-in-out 0.4s 6 alternate both; }
+  [data-festa="carnaval"] .festa-enfeite { animation: festa-requebrar 1.2s ease-in-out 0.4s 6 alternate both; }
+  [data-festa="pascoa"] .festa-enfeite { transform-origin: 50% 100%; animation: festa-chacoalhar 2.4s ease-in-out 1s 4 both; }
+  [data-festa="junina"] .festa-enfeite { animation: festa-flutuar 3.2s ease-in-out 0.4s 6 alternate both; }
+  [data-festa="halloween"] .festa-enfeite { animation: festa-brasa 1.4s ease-in-out 0.4s 8 alternate both; }
+  [data-festa="junina"] .festa-faixa::after { transform-origin: 50% 0; animation: festa-vento 3.6s ease-in-out 0.8s 4 alternate both; }
+}
+@keyframes festa-balancar { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes festa-pulsar { from { transform: scale(0.94); } to { transform: scale(1.08); } }
+@keyframes festa-requebrar { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-4px); } }
+@keyframes festa-chacoalhar {
+  0%, 55%, 100% { transform: rotate(0); }
+  62% { transform: rotate(-7deg); } 70% { transform: rotate(6deg); }
+  78% { transform: rotate(-4deg); } 86% { transform: rotate(2deg); }
+}
+@keyframes festa-flutuar { from { transform: translateY(4px); } to { transform: translateY(-10px); } }
+@keyframes festa-brasa {
+  from { filter: drop-shadow(0 0 0 rgba(249, 115, 22, 0)); }
+  to { filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.85)); }
+}
+@keyframes festa-vento { from { transform: scaleY(0.92); } to { transform: scaleY(1.08); } }
+
+/* Páscoa: coelhinho que atravessa a faixa pulando, uma vez */
+[data-festa="pascoa"] .festa-faixa { overflow: hidden; }
+.festa-coelho {
+  position: absolute;
+  left: -44px;
+  bottom: 2px;
+  width: 34px;
+  height: 30px;
+  pointer-events: none;
+  animation: festa-atravessar 7s linear 1.4s 1 both;
+}
+.festa-coelho::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cellipse cx='15' cy='21' rx='10' ry='7.5' fill='%23fff' stroke='%237C3AED' stroke-width='1.4'/%3E%3Ccircle cx='5' cy='19' r='2.6' fill='%23fff' stroke='%237C3AED' stroke-width='1.2'/%3E%3Ccircle cx='25' cy='14' r='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.4'/%3E%3Cellipse cx='23' cy='5' rx='2.2' ry='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.3' transform='rotate(-12 23 5)'/%3E%3Cellipse cx='28' cy='5.5' rx='2.2' ry='6' fill='%23fff' stroke='%237C3AED' stroke-width='1.3' transform='rotate(14 28 5.5)'/%3E%3Ccircle cx='27' cy='13' r='1' fill='%234C1D95'/%3E%3Ccircle cx='30.6' cy='15.4' r='.9' fill='%23F472B6'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: festa-pulo 0.5s ease-in-out 1.4s 14 alternate both;
+}
+@keyframes festa-atravessar { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 90px)); } }
+@keyframes festa-pulo { from { transform: translateY(0); } to { transform: translateY(-11px) rotate(-6deg); } }
+
+/* Festa junina: faíscas da fogueira subindo do pé da tela */
+[data-festa="junina"] .festa-particulas span {
+  top: auto;
+  bottom: -12px;
+  width: calc(var(--tam) * 0.6);
+  height: calc(var(--tam) * 0.6);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FDE047 0 30%, #F97316 70%);
+  box-shadow: 0 0 6px rgba(249, 115, 22, 0.8);
+  animation-name: festa-subir;
+  animation-timing-function: ease-out;
+}
+@keyframes festa-subir {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(calc((var(--n) - 2) * 14px), -60vh, 0); opacity: 0; }
+}
+
+/* Halloween: morcegos atravessando a tela, uma vez */
+[data-festa="halloween"] .festa-particulas span {
+  top: var(--y);
+  left: -60px;
+  width: 44px;
+  height: 22px;
+  animation: festa-voar var(--duracao) linear var(--atraso) 1 both;
+}
+[data-festa="halloween"] .festa-particulas span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M0 6 Q6 0 12 4 Q15 -1 20 4 Q25 -1 28 4 Q34 0 40 6 Q30 8 26 16 Q23 11 20 14 Q17 11 14 16 Q10 8 0 6Z' fill='%236D28D9'/%3E%3Ccircle cx='18' cy='7' r='.9' fill='%23FDBA74'/%3E%3Ccircle cx='22' cy='7' r='.9' fill='%23FDBA74'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: festa-bater-asa 0.22s ease-in-out var(--atraso) 40 alternate both;
+}
+@keyframes festa-voar {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(28vw, -26px, 0); }
+  50% { transform: translate3d(55vw, 14px, 0); }
+  75% { transform: translate3d(82vw, -18px, 0); }
+  100% { transform: translate3d(calc(100vw + 140px), 0, 0); }
+}
+@keyframes festa-bater-asa { from { transform: scaleY(1); } to { transform: scaleY(0.45); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .festa-coelho { display: none; }
 }

@@ -102,3 +102,15 @@ for (const festa of FESTAS) {
     }
   });
 }
+
+test("Páscoa, junina e Halloween têm animação própria (e nada com \"reduzir movimento\")", async ({ page }) => {
+  await page.goto(`${SEM_LISTA}?festa=pascoa`);
+  await expect(page.locator(".festa-faixa .festa-coelho")).toHaveCount(1);
+  await page.goto(`${SEM_LISTA}?festa=junina`);
+  expect(await page.locator(".festa-particulas span").count()).toBeGreaterThan(0);
+  await page.goto(`${SEM_LISTA}?festa=halloween`);
+  expect(await page.locator(".festa-particulas span").count()).toBeLessThanOrEqual(3);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${SEM_LISTA}?festa=pascoa`);
+  await expect(page.locator(".festa-coelho")).toHaveCount(0);
+});
