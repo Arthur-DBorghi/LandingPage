@@ -1,10 +1,30 @@
 {
+  // BRANCH DA LOJA LEVE: NÃO JUNTAR NO MAIN DESTE JEITO.
+  // Nesta branch, o Worker do site serve a loja leve de demonstração
+  // (projetos/loja-leve) no endereço de prévia da branch, em vez do site
+  // principal. Não existe Worker separado para a loja. O main continua com o
+  // wrangler.jsonc do site.
+  // A prévia fica atrás do login do Cloudflare Access ("Previews only").
   "name": "arthurdefendiborghi",
-  "compatibility_date": "2026-11-01",
+  "compatibility_date": "2026-12-08",
+  "main": "projetos/loja-leve/src/index.js",
+  // O modelo HTML das páginas da loja entra no código do Worker como texto
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "assets": {
-    "directory": "./",
-    "not_found_handling": "404-page"
+    "directory": "./projetos/loja-leve"
   },
-  // Necessário para os builds de branch (npx wrangler preview)
-  "previews": {}
+  // LOJA_MODO_DEMO "1": faixa de demonstração, noindex, pagamento simulado sem
+  // credenciais do Mercado Pago e pedidos de teste apagados em 7 dias.
+  // PAINEL_VITRINE "1": /admin só com pedidos de exemplo, sem salvar nada.
+  "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1" },
+  // Prévias de branch não herdam nada do site no ar: tudo repetido aqui
+  "previews": {
+    "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1" }
+  }
+  // Banco de pedidos (D1), para a compra e a desistência funcionarem na prévia.
+  // Sem ele, a loja abre e o checkout avisa que falta o banco. Para ligar
+  // (passo a passo em projetos/loja-leve/LEIA-ME.md): criar o D1 "loja-leve",
+  // rodar as 3 migrações e acrescentar, com o id do banco, em "previews" e aqui
+  // em cima:
+  //   "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "<id>", "migrations_dir": "projetos/loja-leve/migrations" }]
 }

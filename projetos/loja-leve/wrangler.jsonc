@@ -1,6 +1,7 @@
 {
-  // Loja leve de demonstração (marca fictícia). Projeto separado do site
-  // principal: tem o próprio Worker, banco e prévias. Ver LEIA-ME.md.
+  // Configuração LOCAL da loja leve: testes (testes/servidor.mjs) e CI.
+  // No ar, a loja roda como prévia do Worker do site: ver o wrangler.jsonc da
+  // raiz na branch loja-leve e o LEIA-ME.md desta pasta.
   "name": "loja-leve",
   "compatibility_date": "2026-12-08",
   "main": "src/index.js",
@@ -13,25 +14,18 @@
     "enabled": false,
     "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true }
   },
-  // Endereço da demonstração: subdomínio do site principal (mesma conta da
-  // Cloudflare). O deploy cria o DNS e o certificado sozinho.
-  "routes": [{ "pattern": "loja-demo.arthurborghi.com.br", "custom_domain": true }],
   // LOJA_MODO_DEMO "1": faixa de demonstração, noindex, pagamento simulado sem
-  // credenciais do Mercado Pago e pedidos de visitantes apagados em 7 dias.
-  // PAINEL_VITRINE "1": /admin aberto a qualquer um, só com pedidos de exemplo e
-  // sem salvar nada (só vale junto com LOJA_MODO_DEMO). Loja de cliente: "0" e
-  // o painel protegido pelo Cloudflare Access (ACCESS_EQUIPE e ACCESS_AUD).
+  // credenciais do Mercado Pago e pedidos de teste apagados em 7 dias.
+  // PAINEL_VITRINE "1": /admin aberto, só com pedidos de exemplo e sem salvar
+  // nada (só vale junto com LOJA_MODO_DEMO). Loja de cliente: "0" e o painel
+  // protegido pelo Cloudflare Access (ACCESS_EQUIPE e ACCESS_AUD).
+  // O servidor de testes troca essas variáveis com --var.
   "vars": {
     "LOJA_MODO_DEMO": "1",
     "PAINEL_VITRINE": "1",
     "ACCESS_EQUIPE": "",
     "ACCESS_AUD": ""
   },
-  // Banco de pedidos (D1): criar na Cloudflare e colar o id aqui (ver LEIA-ME.md)
-  "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "COLE-AQUI-O-ID-DO-BANCO", "migrations_dir": "migrations" }],
-  // Prévias de branch não herdam as ligações do site no ar: repetir aqui
-  "previews": {
-    "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1", "ACCESS_EQUIPE": "", "ACCESS_AUD": "" },
-    "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "COLE-AQUI-O-ID-DO-BANCO", "migrations_dir": "migrations" }]
-  }
+  // Banco local dos testes (o id só importa num banco de verdade, na Cloudflare)
+  "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "local-loja-leve", "migrations_dir": "migrations" }]
 }

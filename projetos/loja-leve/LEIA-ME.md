@@ -2,7 +2,7 @@
 
 Site + loja + painel para pequeno negócio, reaproveitando a loja feita para um cliente real, **sem a identidade dele**. A marca é fictícia (Cerne Ateliê de Madeira), os produtos, preços e dados da empresa são inventados e as fotos são marcadores de lugar.
 
-Projeto à parte do site principal: tem o próprio Worker, o próprio banco e as próprias prévias. A pasta `projetos/` não é publicada pelo site principal (`.assetsignore` da raiz).
+Projeto à parte do site principal, mas **sem Worker próprio**: no ar, a loja é a prévia da branch `loja-leve` do Worker do site (`arthurdefendiborghi`). Nessa branch, o `wrangler.jsonc` da raiz aponta para esta pasta em vez do site; no `main`, o site continua igual e a pasta `projetos/` não é publicada (`.assetsignore` da raiz). Por isso, a branch `loja-leve` **não entra no main do jeito que está**.
 
 ## O que tem
 - **Site:**
@@ -25,7 +25,7 @@ Projeto à parte do site principal: tem o próprio Worker, o próprio banco e as
   - desistência: data, prazo desde a entrega, motivo e o passo a passo, com a confirmação pronta para enviar por e-mail ou WhatsApp;
   - andamento (separando, saiu para entrega ou pronto para retirar, entregue ou retirado, cancelado) e anotação interna;
   - produtos: ligar e desligar e trocar preços na lista; **editar** nome, categoria, resumo, detalhes, opções com preço e escolhas; **incluir** e **excluir** produtos; **enviar fotos** (reduzidas no navegador, guardadas no próprio D1); "voltar ao original" para os itens do catálogo.
-- **Demonstração pública (`PAINEL_VITRINE`):** o `/admin` abre para qualquer um, só com pedidos de exemplo, e nada é salvo. Pedidos de visitantes no checkout são apagados em 7 dias.
+- **Modo demonstração (`PAINEL_VITRINE`):** o `/admin` abre sem login, só com pedidos de exemplo, e nada é salvo. Pedidos de teste feitos no checkout são apagados em 7 dias.
 
 ## Onde mexer para outro cliente
 | O quê | Arquivo |
@@ -39,24 +39,22 @@ Projeto à parte do site principal: tem o próprio Worker, o próprio banco e as
 
 Depois de mudar a marca, o frete ou o gerador, rode **`node ferramentas/gerar-paginas.mjs`**. Ele reescreve `index.html`, `orcamento.html`, `obrigado.html`, `politicas.html` e `src/loja/modelo.html`, e o CI confere se as páginas estão iguais ao gerador.
 
-## Colocar a demonstração no ar (Cloudflare)
+## Ver a demonstração (prévia do Worker do site)
+A cada push na branch `loja-leve`, a Cloudflare publica sozinha a prévia, provavelmente em `https://loja-leve-arthurdefendiborghi.arthur-defborghi.workers.dev` (o endereço exato aparece no build da branch). Ela fica atrás do login do Access das prévias ("Previews only").
+
+**Sem banco**, a loja, as políticas e o painel de exemplo abrem, mas o checkout avisa "A loja ainda está sendo configurada". Para a compra e a desistência funcionarem:
 1. **Banco D1:**
    - Storage & Databases → D1 → Create, nome `loja-leve`;
-   - copie o **Database ID** e cole no `wrangler.jsonc`, nos dois lugares com `COLE-AQUI-O-ID-DO-BANCO`;
-   - no Console do banco, rode o conteúdo de `migrations/0001_loja.sql`, depois o de `0002_admin.sql` e o de `0003_politicas_entrega_produtos.sql`, nessa ordem.
-2. **Worker:**
-   - Workers & Pages → Create → Import a repository → `LandingPage`;
-   - nome `loja-leve`;
-   - **Root directory:** `projetos/loja-leve`;
-   - **Build command:** vazio;
-   - **Deploy command:** `npx wrangler deploy`;
-   - **Branch de produção:** `loja-leve`, enquanto o projeto viver nessa branch.
-3. **Endereço:** o `wrangler.jsonc` já pede o domínio `loja-demo.arthurborghi.com.br` (`routes` com `custom_domain`). No primeiro deploy, a Cloudflare cria o DNS e o certificado sozinha, porque o domínio está na mesma conta. Para outro nome, troque ali.
-4. **Painel:** na demonstração, `PAINEL_VITRINE = "1"` deixa o `/admin` aberto só com exemplos. **Não precisa do Cloudflare Access.**
-5. **Mercado Pago (opcional):**
-   - para testar com cartão e Pix de teste, cadastre `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` como secrets e `MP_PUBLIC_KEY` em `vars`;
-   - webhook: `https://loja-demo.arthurborghi.com.br/api/loja/webhook`, evento Order;
-   - sem credenciais, o checkout mostra "Simular Pix" e "Simular cartão".
+   - no Console do banco, rode o conteúdo de `migrations/0001_loja.sql`, depois o de `0002_admin.sql` e o de `0003_politicas_entrega_produtos.sql`, nessa ordem;
+   - copie o **Database ID**.
+2. **Ligação:** no `wrangler.jsonc` **da raiz** (branch `loja-leve`), acrescente em `previews` e no nível de cima:
+   `"d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "<id>", "migrations_dir": "projetos/loja-leve/migrations" }]`
+   O comentário no fim do arquivo já traz a linha pronta.
+3. O próximo push publica a prévia com o banco.
+
+**Mostrar para alguém de fora:** a prévia pede o login do Access. Para um cliente ver, inclua o e-mail dele na política do Access das prévias, ou crie uma regra de "Bypass" só para o endereço desta prévia.
+
+**Mercado Pago (opcional):** sem credenciais, o checkout mostra "Simular Pix" e "Simular cartão". Para pagamento de teste de verdade, cadastre `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` (secrets) e `MP_PUBLIC_KEY` (`vars`). O aviso do Mercado Pago (`/api/loja/webhook`) precisa passar pelo Access: sem uma regra de "Bypass" para esse caminho, só o pagamento simulado funciona.
 
 ## Loja de cliente (diferenças)
 - `LOJA_MODO_DEMO = "0"` e `PAINEL_VITRINE = "0"` (ou apagar as duas).
