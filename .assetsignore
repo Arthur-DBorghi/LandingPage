@@ -18,3 +18,5 @@ ferramentas/README.md
 ferramentas/copiar-vendor.mjs
 ferramentas/novo-cliente/cli.mjs
 ferramentas/novo-cliente/gerar.mjs
+# Projetos à parte (cada um com o próprio Worker): não fazem parte do site principal
+projetos

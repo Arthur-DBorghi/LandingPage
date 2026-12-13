@@ -1,0 +1,106 @@
+/* ==========================================================
+   Loja leve · peças do site completo e da loja.
+   O visual base vem de style.css (o mesmo da landing page) e o
+   menu, gaveta, cabeçalhos e rodapé de site.css (comum aos
+   sites completos do LandingPage).
+   ========================================================== */
+
+/* Traduz as cores da marca para as peças comuns (vale nos dois temas) */
+:root {
+  --tinta: var(--texto);
+  --tinta-suave: var(--texto-suave);
+  --site-cor: var(--acento);
+  --site-cor-escura: var(--acento);
+  --site-suave: rgba(227, 168, 105, 0.14);
+  --site-secao: var(--fundo-alt);
+  --site-cartao: var(--superficie);
+  --site-brilho: rgba(227, 168, 105, 0.18);
+  --site-rodape: #0F0C09;
+  --site-rodape-texto: #E3D7C6;
+  --site-rodape-suave: #A89A86;
+}
+
+button.botao { border: 0; font: 600 1rem/1.2 var(--corpo); cursor: pointer; }
+.nav-acoes { gap: 10px; }
+.nav nav a[aria-current="page"] { color: var(--texto); }
+.gaveta-fundo { background: rgba(0, 0, 0, 0.6); }
+.gaveta { box-shadow: 20px 0 50px rgba(0, 0, 0, 0.45); border-right: 1px solid var(--linha); }
+.gaveta .marca { font-size: 1.3rem; }
+.destaque h3 { color: var(--texto); }
+.destaque:hover { box-shadow: 0 20px 40px -25px rgba(227, 168, 105, 0.6); }
+.caixa h3 { font-size: 1.2rem; }
+.rodape-completo .marca { color: #fff; font-size: 1.35rem; }
+.rodape-completo p { color: var(--site-rodape-texto); }
+
+/* Cabeçalho das páginas: segue a largura das seções */
+.cabecalho-pagina > * { max-width: 1052px; }
+.cabecalho-pagina + .secao { border-top: 0; }
+
+/* Produtos com lista */
+.produto p { flex: 0 0 auto; }
+.produto .lista-check { margin: 0 0 20px; gap: 8px; font-size: 0.95rem; }
+.produto > a { margin-top: auto; }
+.produto { scroll-margin-top: 96px; }
+
+/* Duas colunas com o painel */
+.duas-colunas .painel { align-self: center; }
+
+/* Formulário de orçamento dentro de uma caixa */
+.form-orcamento.caixa { max-width: 860px; margin: 0; padding: clamp(22px, 4vw, 36px); }
+
+/* Troca de tema (botão sol/lua): fade mais longo que a troca de página */
+:root.tema-vt::view-transition-old(root) { animation: 0.45s ease-in-out both tema-sai; }
+:root.tema-vt::view-transition-new(root) { animation: 0.45s ease-in-out both tema-entra; }
+@keyframes tema-sai { to { opacity: 0; } }
+@keyframes tema-entra { from { opacity: 0; } }
+
+/* Lista com check: style.css e site.css giram o "check" de jeitos diferentes
+   (rotate e transform); aqui fica uma regra só */
+.lista-check { display: grid; gap: 10px; }
+.lista-check li { padding: 0 0 0 30px; }
+.lista-check li::before { top: 7px; left: 4px; rotate: none; transform: rotate(-45deg); }
+.duas-colunas .lista-check { margin: 22px 0 0; }
+
+/* Ícone do carrinho no menu (todas as páginas) */
+.botao-carrinho {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.botao-carrinho:hover { border-color: var(--acento); }
+.botao-carrinho:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.botao-carrinho svg { width: 20px; height: 20px; }
+.carrinho-qtd {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--destaque);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+.carrinho-qtd[hidden] { display: none; }
+
+/* Faixa "loja de demonstração" (também nas páginas fixas) */
+.faixa-demo {
+  padding: 10px clamp(16px, 5vw, 64px);
+  background: #FFE9A8;
+  color: #3D2E00;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* Categorias da página inicial: todas na mesma linha quando cabem */
+.destaques { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }

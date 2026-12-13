@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido enviado | Cerne Ateliê de Madeira</title>
+  <meta name="description" content="Recebemos seu pedido de orçamento. Respondemos por e-mail em breve.">
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <main class="secao obrigado">
+    <p class="sobretitulo">Pedido enviado</p>
+    <h1>Obrigado! Vamos responder no seu e-mail.</h1>
+    <p class="intro">Se quiser adiantar, responda a mensagem com fotos do espaço, as medidas ou referências.</p>
+    <p><a href="/" class="botao">Voltar ao site</a></p>
+  </main>
+</body>
+</html>

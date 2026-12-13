@@ -1,0 +1,233 @@
+/* ==========================================================
+   Loja leve: lista, página do produto, carrinho, checkout
+   e pedido. Usa as variáveis de style.css (vale nos dois temas).
+   ========================================================== */
+
+/* O atributo hidden sempre esconde (mesmo em elementos com display próprio) */
+[hidden] { display: none !important; }
+
+/* Filtros por categoria */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.filtros a {
+  padding: 7px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.filtros a:hover { color: var(--texto); border-color: var(--acento); }
+.filtros a[aria-current="page"] { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+
+/* Grade de produtos */
+.secao-loja h2 { margin-bottom: 26px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.grade-loja { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.card-loja {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, translate 0.2s;
+}
+.card-loja:hover { border-color: var(--acento); translate: 0 -3px; }
+.card-loja:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.card-loja-foto { display: block; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; }
+.card-loja-foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.card-loja-texto { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+.card-loja-cat { color: var(--texto-suave); font-size: 0.8rem; }
+.card-loja h3 { font-family: var(--corpo); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.card-loja-preco { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--texto); }
+.preco-a-partir { font-weight: 400; color: var(--texto-suave); font-size: 0.85rem; }
+.preco-breve, .preco-orcamento { font-weight: 600; font-size: 0.9rem; color: var(--acento); }
+
+/* Página do produto */
+.produto-pagina .trilha { margin-bottom: 22px; }
+.produto-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: start; }
+.foto-principal { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--linha); background: #fff; aspect-ratio: 1 / 1; }
+.foto-principal a, .foto-principal img { display: block; width: 100%; height: 100%; }
+.foto-principal img { object-fit: contain; }
+.miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 10px; margin-top: 12px; }
+.miniatura { padding: 0; border: 2px solid var(--linha); border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 1 / 1; }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.miniatura[aria-current="true"], .miniatura:hover { border-color: var(--acento); }
+.miniatura:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.produto-info h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.produto-preco { margin: 14px 0 0; font-size: 1.6rem; font-weight: 600; }
+.produto-info .lead { margin: 14px 0 18px; font-size: 1.05rem; }
+.produto-info .lista-check { margin-bottom: 22px; }
+.nota-produto, .aviso-medida, .aviso-preco {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--fundo-alt);
+  border: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+.form-carrinho { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 8px 0 14px; }
+.form-carrinho .campo { display: flex; flex-direction: column; gap: 6px; }
+.form-carrinho .campo:only-of-type, .form-carrinho .campo-qtd { grid-column: span 1; }
+.form-carrinho label { font-weight: 600; font-size: 0.95rem; }
+.form-carrinho select, .form-carrinho input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 12px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+.form-carrinho select:focus-visible, .form-carrinho input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.form-carrinho .botao { grid-column: 1 / -1; }
+.form-carrinho .botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.form-carrinho .form-status { grid-column: 1 / -1; margin: 0; font-weight: 600; }
+.form-carrinho .form-status:empty { display: none; }
+.sku { margin-top: 18px; color: var(--texto-suave); font-size: 0.85rem; }
+
+/* Carrinho */
+.carrinho { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.carrinho[data-estado="vazio"], .carrinho[data-estado="carregando"] { display: block; }
+.carrinho-vazio { text-align: center; padding: 40px 0; color: var(--texto-suave); }
+.carrinho-vazio .botao { margin-top: 10px; }
+.carrinho-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.carrinho-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto auto;
+  grid-template-areas: "foto texto qtd total" "foto texto remover remover";
+  gap: 6px 18px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+.carrinho-item img { grid-area: foto; width: 72px; height: 72px; object-fit: contain; border-radius: 10px; background: #fff; }
+.carrinho-item-texto { grid-area: texto; display: flex; flex-direction: column; gap: 2px; }
+.carrinho-item-texto a { color: var(--texto); font-weight: 600; text-decoration: none; }
+.carrinho-item-texto a:hover { text-decoration: underline; }
+.carrinho-opcao, .carrinho-unitario { color: var(--texto-suave); font-size: 0.9rem; }
+.carrinho-qtd-controle { grid-area: qtd; display: flex; align-items: center; gap: 10px; }
+.carrinho-qtd-controle button {
+  width: 34px; height: 34px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.carrinho-total-item { grid-area: total; min-width: 96px; text-align: right; }
+.carrinho-remover { grid-area: remover; justify-self: end; padding: 0; border: 0; background: none; color: var(--acento); font: inherit; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+.carrinho-qtd-controle button:focus-visible, .carrinho-remover:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.carrinho-resumo {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+.carrinho-resumo p { display: flex; justify-content: space-between; margin: 0; }
+.carrinho-resumo .aviso-preco { display: block; }
+.carrinho-resumo .botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.carrinho-resumo .link-seta { justify-self: start; font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  .produto-grade, .carrinho { grid-template-columns: 1fr; }
+  .carrinho-resumo { position: static; }
+}
+@media (max-width: 560px) {
+  .grade-loja { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-loja-texto { padding: 12px; }
+  .card-loja h3 { font-size: 0.92rem; }
+  .form-carrinho { grid-template-columns: 1fr; }
+  .carrinho-item { grid-template-columns: 60px minmax(0, 1fr); grid-template-areas: "foto texto" "qtd total" "remover remover"; }
+  .carrinho-item img { width: 60px; height: 60px; }
+}
+
+/* Faixa do protótipo (só na prévia) */
+.faixa-demo {
+  padding: 10px clamp(16px, 5vw, 64px);
+  background: #FFE9A8;
+  color: #3D2E00;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* Checkout */
+.checkout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.checkout-passos { display: grid; gap: 22px; }
+.form-checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.form-checkout h2, .pagamento h2, .checkout-resumo h2, .pedido h2 { font-size: 1.35rem; }
+.form-checkout h2 { grid-column: 1 / -1; }
+.form-checkout .campo { display: flex; flex-direction: column; gap: 6px; }
+.form-checkout .campo-largo { grid-column: 1 / -1; }
+.form-checkout label { font-weight: 600; font-size: 0.95rem; }
+.form-checkout input, .form-checkout textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 12px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+.form-checkout input:focus-visible, .form-checkout textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.form-checkout input:disabled, .form-checkout textarea:disabled { opacity: 0.7; }
+.form-checkout .aviso-preco { margin: 0; }
+.frete-info { margin: 6px 0 0; font-size: 0.9rem; color: var(--texto-suave, var(--texto)); min-height: 2.6em; }
+.frete-info[data-tipo="erro"] { color: var(--acento); font-weight: 600; }
+.form-checkout .botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.form-checkout .form-status, .pagamento .form-status, .pedido .form-status { margin: 0; font-weight: 600; }
+.form-checkout .form-status:empty, .pagamento .form-status:empty { display: none; }
+.form-status[data-tipo="ok"] { color: var(--texto); }
+.form-status[data-tipo="erro"] { color: var(--acento); }
+.pagamento { display: grid; gap: 14px; }
+.demo-metodos { display: flex; flex-wrap: wrap; gap: 12px; }
+.botao-secundario { background: transparent; color: var(--texto); border: 1px solid var(--painel-borda); }
+.botao-secundario:hover { background: var(--fundo-alt); }
+.demo-metodos .botao:disabled { opacity: 0.55; cursor: wait; }
+.resumo-itens { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 0.95rem; }
+.resumo-itens li { display: flex; justify-content: space-between; gap: 12px; }
+.resumo-itens small { display: block; color: var(--texto-suave); }
+.resumo-total { padding-top: 10px; border-top: 1px solid var(--linha); font-size: 1.1rem; }
+.checkout-resumo .link-seta { justify-self: start; }
+
+/* Página do pedido */
+.pedido { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.pedido-status { display: grid; gap: 16px; min-height: 140px; }
+.pedido[data-estado="pago"] .pedido-status { border-color: #2E7D32; }
+
+@media (max-width: 900px) {
+  .checkout, .pedido { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .form-checkout { grid-template-columns: 1fr; }
+}
+/* Pix e boleto na página do pedido */
+.pagamento-instrucoes { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--painel-borda); border-radius: 12px; background: var(--fundo-alt); }
+.pagamento-instrucoes h2 { margin: 0; font-size: 1.25rem; }
+.pagamento-instrucoes p { margin: 0; }
+.pix-qr { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; justify-self: start; }
+.pix-copia { display: flex; gap: 8px; }
+.pix-copia input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--painel-borda); background: var(--fundo); color: var(--texto); font: inherit; font-size: 0.85rem; }
+.boleto-linha { font-family: ui-monospace, monospace; word-break: break-all; }
+/* Payment Brick: o menu nativo (parcelas, tipo de documento) usa as cores do sistema.
+   No tema escuro o Brick deixa o texto claro, e no Windows a lista abre branca:
+   texto branco em fundo branco. color-scheme faz o navegador abrir a lista escura. */
+#pagamento-brick { color-scheme: dark; }
+:root[data-tema="claro"] #pagamento-brick { color-scheme: light; }
+#pagamento-brick select option { background: #1b1f2a; color: #f5f5f5; }
+:root[data-tema="claro"] #pagamento-brick select option { background: #fff; color: #1b1f2a; }
+/* Payment Brick no celular: a etiqueta "Parcelamento disponível" tem altura fixa
+   de uma linha; em tela estreita o texto quebra e sai do fundo verde. */
+#pagamento-brick [class*="value-prop"] { display: inline-block !important; height: auto !important; padding: 2px 8px !important; line-height: 1.3 !important; }
+@media (max-width: 600px) {
+  .caixa.pagamento { padding: 14px; } /* o Brick já tem margem própria: sobra mais largura para ele */
+}

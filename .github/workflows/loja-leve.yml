@@ -1,0 +1,91 @@
+# Testes da loja leve de demonstração (projetos/loja-leve): páginas, painel /admin,
+# acessibilidade (WCAG 2.1 AA, temas claro e escuro), compra completa no modo
+# protótipo, Lighthouse e estresse do banco. Roda só quando a pasta muda.
+name: Loja leve
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["projetos/loja-leve/**", ".github/workflows/loja-leve.yml"]
+  pull_request:
+    paths: ["projetos/loja-leve/**", ".github/workflows/loja-leve.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: loja-leve-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: projetos/loja-leve/testes
+
+jobs:
+  testes:
+    name: Testes (Playwright + axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projetos/loja-leve/testes/package-lock.json
+      - run: npm ci
+      - run: npm run tipos
+      - name: Páginas fixas iguais ao gerador (marca.js)
+        working-directory: projetos/loja-leve
+        run: |
+          node ferramentas/gerar-paginas.mjs
+          git diff --exit-code -- index.html orcamento.html obrigado.html src/loja/modelo.html
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Guardar o relatório dos testes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: loja-leve-relatorio-playwright
+          path: projetos/loja-leve/testes/playwright-report/
+          retention-days: 14
+
+  estresse:
+    name: Estresse do banco (500 pedidos, 50 ao mesmo tempo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projetos/loja-leve/testes/package-lock.json
+      - run: npm ci
+      - name: Subir a loja local e disparar os pedidos
+        run: |
+          node servidor.mjs > servidor.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:4173/ >/dev/null && break; sleep 2; done
+          npm run estresse
+
+  lighthouse:
+    name: Lighthouse (desempenho, acessibilidade, SEO)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projetos/loja-leve/testes/package-lock.json
+      - run: npm ci
+      - run: npx lhci autorun
+      - name: Guardar os relatórios do Lighthouse
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: loja-leve-relatorios-lighthouse
+          path: projetos/loja-leve/testes/relatorios-lighthouse/
+          retention-days: 14

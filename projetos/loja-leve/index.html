@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerne Ateliê de Madeira | Peças de madeira feitas à mão em Cotia - SP</title>
+  <meta name="description" content="Tábuas, bandejas, nichos, prateleiras e móveis sob medida em madeira, feitos à mão em Cotia. Compre pelo site ou peça orçamento." />
+  <meta name="theme-color" content="#15120E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cerne Ateliê de Madeira | Peças de madeira feitas à mão em Cotia - SP" />
+  <meta property="og:description" content="Tábuas, bandejas, nichos, prateleiras e móveis sob medida em madeira, feitos à mão em Cotia. Compre pelo site ou peça orçamento." />
+  <!-- Tema escolhido antes (claro ou escuro), aplicado antes de pintar para não piscar -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/animacoes.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site-marca.css" />
+</head>
+<body data-pagina="index">
+
+  <script src="/assets/js/whats.js" defer></script>
+
+  <header class="nav">
+    <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+    <nav aria-label="Páginas">
+      <a href="/" aria-current="page">Início</a>
+      <a href="/loja">Loja</a>
+      <a href="/orcamento">Sob medida</a>
+    </nav>
+    <div class="nav-acoes">
+      <button type="button" class="botao-tema" aria-label="Ativar modo claro" title="Modo claro / escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+      <a href="/loja/carrinho" class="botao-carrinho" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span class="carrinho-qtd" hidden>0</span>
+      </a>
+      <a href="/loja" class="botao botao-pequeno">Ver a loja</a>
+      <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="gaveta-fundo" aria-hidden="true"></div>
+  <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert>
+    <div class="gaveta-topo">
+      <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+      <button type="button" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+    </div>
+    <a href="/" class="gaveta-link" aria-current="page">Início</a>
+    <a href="/loja" class="gaveta-link">Loja</a>
+    <a href="/orcamento" class="gaveta-link">Sob medida</a>
+    <a href="/loja/carrinho" class="gaveta-link">Carrinho</a>
+    <a href="/loja" class="botao">Ver a loja</a>
+  </nav>
+
+  <main id="topo">
+    <div class="faixa-demo" role="note"><strong>Loja de demonstração:</strong> marca, produtos e preços fictícios; pagamento de teste. Nenhuma cobrança é feita.</div>
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="sobretitulo">Feito à mão · Cotia - SP</p>
+        <h1>Peças de madeira para usar todo dia, prontas ou na medida da sua casa.</h1>
+        <p class="lead">Tábuas, bandejas, nichos e prateleiras para comprar aqui mesmo, com Pix, cartão ou boleto. Móveis e painéis sob medida com orçamento sem compromisso.</p>
+        <div class="hero-acoes">
+          <a href="/loja" class="botao">Ver a loja</a>
+          <a href="/orcamento" class="link-seta">Encomendar sob medida →</a>
+        </div>
+        <ul class="chips">
+          <li>Madeira maciça</li>
+          <li>Acabamento atóxico</li>
+          <li>Entrega própria na região</li>
+        </ul>
+      </div>
+
+      <div class="ilustracao" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="madeira-clara" x1="0" x2="1"><stop offset="0" stop-color="#c58a52"/><stop offset=".5" stop-color="#d9a16a"/><stop offset="1" stop-color="#b87a44"/></linearGradient>
+            <linearGradient id="madeira-escura" x1="0" x2="1"><stop offset="0" stop-color="#6e4526"/><stop offset=".5" stop-color="#875632"/><stop offset="1" stop-color="#5f3b20"/></linearGradient>
+            <linearGradient id="madeira-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a66b3b"/><stop offset="1" stop-color="#8a5530"/></linearGradient>
+            <pattern id="veio" width="60" height="14" patternUnits="userSpaceOnUse"><path d="M0 7c15-5 30 5 60 0" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.4"/></pattern>
+            <radialGradient id="luz" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#e3a869" stop-opacity=".35"/><stop offset="1" stop-color="#e3a869" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle class="ilu-brilho" cx="200" cy="215" r="170" fill="url(#luz)"/>
+          <!-- tábua de corte em pé -->
+          <g class="ilu-peca">
+            <rect x="70" y="112" width="120" height="190" rx="22" fill="url(#madeira-clara)"/>
+            <rect x="70" y="112" width="120" height="190" rx="22" fill="url(#veio)"/>
+            <circle cx="130" cy="140" r="11" fill="#2a1d12" opacity=".75"/>
+            <rect x="84" y="170" width="92" height="118" rx="14" fill="none" stroke="#8a5530" stroke-opacity=".55" stroke-width="3"/>
+          </g>
+          <!-- tigela -->
+          <g class="ilu-peca">
+            <path d="M196 248h138c0 40-30 56-69 56s-69-16-69-56z" fill="url(#madeira-escura)"/>
+            <ellipse cx="265" cy="248" rx="69" ry="13" fill="#4a2e18"/>
+            <ellipse cx="265" cy="246" rx="60" ry="9" fill="#2a1a0d" opacity=".55"/>
+            <path d="M214 268c20 10 82 10 102 0" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>
+          </g>
+          <!-- caixinha -->
+          <g class="ilu-peca">
+            <rect x="252" y="160" width="90" height="62" rx="6" fill="url(#madeira-media)"/>
+            <rect x="248" y="150" width="98" height="16" rx="5" fill="#b87a44"/>
+            <rect x="252" y="160" width="90" height="62" rx="6" fill="url(#veio)"/>
+            <rect x="288" y="182" width="18" height="6" rx="3" fill="#2a1d12" opacity=".6"/>
+          </g>
+          <!-- prateleira -->
+          <rect x="40" y="302" width="320" height="18" rx="4" fill="url(#madeira-media)"/>
+          <rect x="40" y="302" width="320" height="18" rx="4" fill="url(#veio)"/>
+          <path d="M70 320v26M330 320v26" stroke="#3a2a1c" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="faixa" aria-label="Como comprar">
+      <ul class="faixa-info">
+        <li><strong>Compra pelo site</strong>Pix, cartão ou boleto, com pagamento seguro</li>
+        <li><strong>Entrega própria</strong>Frete calculado pelo CEP, saindo de Cotia - SP</li>
+        <li><strong>Sob medida</strong>Orçamento por e-mail, sem compromisso</li>
+        <li><strong>Feito à mão</strong>Cada peça sai única do ateliê</li>
+      </ul>
+    </section>
+
+    <section class="secao">
+      <div class="titulo-secao">
+        <p class="sobretitulo">A loja</p>
+        <h2>Escolha por onde começar</h2>
+        <p class="intro">Peças com tamanho padrão vão direto para o carrinho. O que é feito na medida vai para o orçamento.</p>
+      </div>
+      <div class="destaques">
+        <a class="destaque" href="/loja?categoria=cozinha">
+          <h3>Cozinha</h3>
+          <p>4 itens para comprar pelo site.</p>
+          <span class="mais">Ver cozinha →</span>
+        </a>
+        <a class="destaque" href="/loja?categoria=mesa-posta">
+          <h3>Mesa posta</h3>
+          <p>3 itens para comprar pelo site.</p>
+          <span class="mais">Ver mesa posta →</span>
+        </a>
+        <a class="destaque" href="/loja?categoria=organizacao">
+          <h3>Organização e parede</h3>
+          <p>4 itens para comprar pelo site.</p>
+          <span class="mais">Ver organização e parede →</span>
+        </a>
+        <a class="destaque" href="/loja?categoria=moveis">
+          <h3>Móveis sob medida</h3>
+          <p>3 itens, feitos sob medida.</p>
+          <span class="mais">Ver móveis sob medida →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="titulo-secao">
+        <p class="sobretitulo">Como funciona</p>
+        <h2>Do carrinho até a sua casa</h2>
+      </div>
+      <ol class="passos">
+        <li>
+          <h3>Escolha</h3>
+          <p>Tamanho, madeira e acabamento direto na página de cada peça.</p>
+        </li>
+        <li>
+          <h3>Pague pelo site</h3>
+          <p>Pix, cartão ou boleto. O frete aparece assim que você digita o CEP.</p>
+        </li>
+        <li>
+          <h3>Acompanhe</h3>
+          <p>A página do pedido mostra quando o pagamento é confirmado.</p>
+        </li>
+        <li>
+          <h3>Receba</h3>
+          <p>Entrega própria em Cotia, Granja Viana e região. Mais longe, combinamos o envio.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="cta">
+      <h2>Tem um canto da casa pedindo uma peça só dele?</h2>
+      <p>Conte as medidas e o que você imagina. O orçamento chega por e-mail.</p>
+      <a href="/orcamento" class="botao">Pedir orçamento</a>
+    </section>
+  </main>
+
+  <footer class="rodape-completo">
+    <div class="rodape-grade">
+      <div>
+        <a href="/" class="marca" aria-label="Cerne, início">
+          <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+          <span>Cerne</span>
+        </a>
+        <p>Peças de madeira feitas à mão para casa e cozinha: prontas para comprar pelo site ou feitas sob medida.</p>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/loja">Loja</a></li>
+          <li><a href="/orcamento">Sob medida</a></li>
+          <li><a href="/loja/carrinho">Carrinho</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Loja</h3>
+        <ul>
+          <li><a href="/loja?categoria=cozinha">Cozinha</a></li>
+          <li><a href="/loja?categoria=mesa-posta">Mesa posta</a></li>
+          <li><a href="/loja?categoria=organizacao">Organização e parede</a></li>
+          <li><a href="/loja?categoria=moveis">Móveis sob medida</a></li>
+          <li><a href="/loja?categoria=servicos">Serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="/orcamento">Orçamento por e-mail</a></li>
+          <li>Cotia, Granja Viana e região</li>
+        </ul>
+      </div>
+    </div>
+    <p class="assinatura">© <span id="ano">2026</span> Cerne Ateliê de Madeira · negócio fictício para demonstração</p>
+  </footer>
+
+  <!-- Botão flutuante -->
+  <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cerne%20e%20quero%20saber%20mais." class="whats-flutuante" aria-label="Falar pelo WhatsApp" data-whats="Olá! Vim pelo site da Cerne e quero saber mais." target="_blank" rel="noopener">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/tema.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/orcamento.js" defer></script>
+  <script src="/assets/js/loja.js" defer></script>
+  <script src="/assets/js/animacoes.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento sob medida | Cerne Ateliê de Madeira</title>
+  <meta name="description" content="Peça orçamento de móveis, painéis e peças de madeira sob medida da Cerne Ateliê de Madeira. Resposta por e-mail." />
+  <meta name="theme-color" content="#15120E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Orçamento sob medida | Cerne Ateliê de Madeira" />
+  <meta property="og:description" content="Peça orçamento de móveis, painéis e peças de madeira sob medida da Cerne Ateliê de Madeira. Resposta por e-mail." />
+  <!-- Tema escolhido antes (claro ou escuro), aplicado antes de pintar para não piscar -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/animacoes.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site-marca.css" />
+</head>
+<body data-pagina="orcamento">
+
+  <script src="/assets/js/whats.js" defer></script>
+
+  <header class="nav">
+    <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+    <nav aria-label="Páginas">
+      <a href="/">Início</a>
+      <a href="/loja">Loja</a>
+      <a href="/orcamento" aria-current="page">Sob medida</a>
+    </nav>
+    <div class="nav-acoes">
+      <button type="button" class="botao-tema" aria-label="Ativar modo claro" title="Modo claro / escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+      <a href="/loja/carrinho" class="botao-carrinho" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span class="carrinho-qtd" hidden>0</span>
+      </a>
+      <a href="/loja" class="botao botao-pequeno">Ver a loja</a>
+      <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="gaveta-fundo" aria-hidden="true"></div>
+  <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert>
+    <div class="gaveta-topo">
+      <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+      <button type="button" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+    </div>
+    <a href="/" class="gaveta-link">Início</a>
+    <a href="/loja" class="gaveta-link">Loja</a>
+    <a href="/orcamento" class="gaveta-link" aria-current="page">Sob medida</a>
+    <a href="/loja/carrinho" class="gaveta-link">Carrinho</a>
+    <a href="/loja" class="botao">Ver a loja</a>
+  </nav>
+
+  <main id="topo">
+    <div class="faixa-demo" role="note"><strong>Loja de demonstração:</strong> marca, produtos e preços fictícios; pagamento de teste. Nenhuma cobrança é feita.</div>
+    <section class="cabecalho-pagina">
+      <p class="trilha"><a href="/">Início</a> / Sob medida</p>
+      <p class="sobretitulo">Sob medida</p>
+      <h1>Peça seu orçamento por e-mail</h1>
+      <p class="lead">Conte o que você precisa. Respondemos no seu e-mail, e você pode mandar fotos, medidas ou referências na resposta.</p>
+    </section>
+
+    <section class="secao" id="orcamento">
+      <h2 class="so-leitor">Formulário de orçamento</h2>
+      <form class="form-orcamento caixa" action="/api/orcamento" method="post" data-turnstile="">
+        <div class="campo">
+          <label for="orc-nome">Nome</label>
+          <input id="orc-nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="100" />
+        </div>
+        <div class="campo">
+          <label for="orc-email">E-mail</label>
+          <input id="orc-email" name="email" type="email" autocomplete="email" required maxlength="150" />
+        </div>
+        <div class="campo">
+          <label for="orc-telefone">Telefone <span class="opcional">(opcional)</span></label>
+          <input id="orc-telefone" name="telefone" type="tel" autocomplete="tel" maxlength="30" />
+        </div>
+        <div class="campo">
+          <label for="orc-produto">O que você procura</label>
+          <select id="orc-produto" name="produto" required>
+            <option value="">Escolha uma opção</option>
+            <option>Móvel sob medida</option>
+            <option>Painel ou prateleiras</option>
+            <option>Peça para cozinha ou mesa posta</option>
+            <option>Presente ou peça personalizada</option>
+            <option>Restauração de móvel</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="campo campo-largo">
+          <label for="orc-medidas">Medidas ou local <span class="opcional">(opcional)</span></label>
+          <input id="orc-medidas" name="medidas" type="text" maxlength="200" placeholder="Ex.: parede de 2,40 m, mesa para 6 pessoas" />
+        </div>
+        <div class="campo campo-largo">
+          <label for="orc-mensagem">Mensagem <span class="opcional">(opcional)</span></label>
+          <textarea id="orc-mensagem" name="mensagem" rows="4" maxlength="2000" placeholder="Conte como é o espaço e o que você imagina."></textarea>
+        </div>
+        <!-- Campo escondido: pessoas não veem; robôs costumam preencher -->
+        <div class="pote" aria-hidden="true">
+          <label for="orc-ref">Deixe em branco</label>
+          <input id="orc-ref" name="ref_interna" type="text" tabindex="-1" autocomplete="one-time-code" />
+        </div>
+        <input type="hidden" name="tempo" value="" />
+        <div class="form-rodape campo-largo">
+          <p class="lgpd">Usamos seus dados só para responder a este pedido.</p>
+          <button type="submit" class="botao">Pedir orçamento por e-mail</button>
+        </div>
+        <p class="form-status campo-largo" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="secao">
+      <div class="titulo-secao">
+        <p class="sobretitulo">Como funciona</p>
+        <h2>Da ideia à peça pronta</h2>
+      </div>
+      <ol class="passos">
+        <li>
+          <h3>Conte a ideia</h3>
+          <p>Pelo formulário. Depois é só responder o e-mail com fotos e medidas.</p>
+        </li>
+        <li>
+          <h3>Projeto e orçamento</h3>
+          <p>Mandamos um desenho simples, a madeira sugerida, o valor e o prazo.</p>
+        </li>
+        <li>
+          <h3>Feito à mão</h3>
+          <p>Com o projeto aprovado, a peça entra na fila do ateliê.</p>
+        </li>
+        <li>
+          <h3>Entrega</h3>
+          <p>Levamos até você e, se for móvel, deixamos montado no lugar.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="secao" id="duvidas">
+      <div class="titulo-secao">
+        <p class="sobretitulo">Dúvidas</p>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Quais madeiras vocês usam?</summary>
+          <p>Cumaru, jatobá e peroba-rosa nas peças da loja. Nos móveis sob medida, ajudamos a escolher pela cor, pelo uso e pelo preço.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva uma peça sob medida?</summary>
+          <p>Depende do tamanho: de 10 dias para peças pequenas a 30 dias para móveis. O prazo vai junto com o orçamento.</p>
+        </details>
+        <details>
+          <summary>Como cuido da madeira?</summary>
+          <p>Lave com pouca água e sabão neutro, seque na hora e passe óleo mineral de vez em quando. Nada de lava-louças.</p>
+        </details>
+        <details>
+          <summary>Como funciona a entrega?</summary>
+          <p>Entrega própria saindo de Cotia - SP, com o frete calculado pelo CEP na hora da compra. Para mais longe, combinamos transportadora.</p>
+        </details>
+        <details>
+          <summary>Posso pagar a encomenda em partes?</summary>
+          <p>Sim: 50% para começar e 50% na entrega, por Pix ou boleto. Na loja, o cartão parcela pelo próprio pagamento do site.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape-completo">
+    <div class="rodape-grade">
+      <div>
+        <a href="/" class="marca" aria-label="Cerne, início">
+          <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+          <span>Cerne</span>
+        </a>
+        <p>Peças de madeira feitas à mão para casa e cozinha: prontas para comprar pelo site ou feitas sob medida.</p>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/loja">Loja</a></li>
+          <li><a href="/orcamento">Sob medida</a></li>
+          <li><a href="/loja/carrinho">Carrinho</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Loja</h3>
+        <ul>
+          <li><a href="/loja?categoria=cozinha">Cozinha</a></li>
+          <li><a href="/loja?categoria=mesa-posta">Mesa posta</a></li>
+          <li><a href="/loja?categoria=organizacao">Organização e parede</a></li>
+          <li><a href="/loja?categoria=moveis">Móveis sob medida</a></li>
+          <li><a href="/loja?categoria=servicos">Serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="/orcamento">Orçamento por e-mail</a></li>
+          <li>Cotia, Granja Viana e região</li>
+        </ul>
+      </div>
+    </div>
+    <p class="assinatura">© <span id="ano">2026</span> Cerne Ateliê de Madeira · negócio fictício para demonstração</p>
+  </footer>
+
+  <!-- Botão flutuante -->
+  <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cerne%20e%20quero%20saber%20mais." class="whats-flutuante" aria-label="Falar pelo WhatsApp" data-whats="Olá! Vim pelo site da Cerne e quero saber mais." target="_blank" rel="noopener">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/tema.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/orcamento.js" defer></script>
+  <script src="/assets/js/loja.js" defer></script>
+  <script src="/assets/js/animacoes.js" defer></script>
+</body>
+</html>

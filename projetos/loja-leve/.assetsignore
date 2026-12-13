@@ -1,0 +1,10 @@
+.git
+wrangler.jsonc
+.assetsignore
+LEIA-ME.md
+src
+migrations
+node_modules
+.wrangler
+ferramentas
+testes

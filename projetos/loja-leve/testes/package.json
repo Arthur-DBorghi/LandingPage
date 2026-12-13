@@ -1,0 +1,25 @@
+{
+  "name": "loja-leve-testes",
+  "private": true,
+  "description": "Testes automáticos do site e da loja: Playwright, axe (acessibilidade), Lighthouse CI e estresse do banco. Ficam fora do site publicado.",
+  "type": "module",
+  "scripts": {
+    "servidor": "node servidor.mjs",
+    "test": "playwright test",
+    "relatorio": "playwright show-report",
+    "lighthouse": "lhci autorun",
+    "estresse": "node ../ferramentas/estresse.mjs http://localhost:4173 500 50",
+    "tipos": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@lhci/cli": "^0.16.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  },
+  "overrides": {
+    "playwright-core": "$@playwright/test"
+  }
+}
