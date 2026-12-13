@@ -179,8 +179,12 @@ export const PRODUTOS = [
   },
 ];
 
-/** Endereço da foto n do produto. Demonstração: o mesmo marcador para todas. */
-export function foto(produto, n = 0, largura = 600) { // eslint-disable-line no-unused-vars
+/** Endereço da foto n do produto (largura 600 ou 1400).
+    Fotos enviadas pelo painel (fotosPainel) vêm do banco; as do arquivo, de
+    assets/img/loja/. Demonstração: sem foto no painel, o mesmo marcador para todas. */
+export function foto(produto, n = 0, largura = 600) {
+  const doPainel = produto && produto.fotosPainel && produto.fotosPainel[n];
+  if (doPainel) return `/loja/foto/${doPainel.id}-${largura >= 1400 ? 1400 : 600}`;
   return "/assets/img/foto-produto.svg";
 }
 
@@ -201,38 +205,84 @@ export function precoDoItem(p, variacaoId) {
   return typeof p.preco === "number" && p.preco > 0 ? p.preco : null;
 }
 
-/** Aplica um ajuste do painel (linha de ajustes_produto) por cima do produto do arquivo. */
+/** Campos do produto que o painel pode editar (o resto vem do arquivo). */
+export const CAMPOS_EDITAVEIS = ["nome", "categoria", "tipo", "resumo", "itens", "nota", "sku", "preco", "rotuloVariacao", "variacoes", "escolhas"];
+
+function lerDados(texto) {
+  if (!texto) return null;
+  try { const d = JSON.parse(texto); return d && typeof d === "object" ? d : null; } catch { return null; }
+}
+
+/**
+ * Aplica um ajuste do painel (linha de ajustes_produto) por cima do produto do arquivo.
+ * - dados: campos editados no painel (ou o produto inteiro, se novo = 1);
+ * - preco_centavos / precos_variacoes: troca rápida de preço, por cima de tudo;
+ * - ativo: 0 tira da loja.
+ * p é undefined para produto criado no painel.
+ */
 export function aplicarAjuste(p, a) {
   if (!a) return { ...p, ativo: true };
-  const novo = { ...p, ativo: a.ativo !== 0, ajustado: true };
-  if (p.tipo === "venda") {
-    if (p.variacoes) {
+  const dados = lerDados(a.dados);
+  let base = p ? { ...p } : { slug: a.slug, fotos: [] };
+  // código vazio no painel: fica o do arquivo
+  if (dados) for (const campo of CAMPOS_EDITAVEIS) if (campo in dados && !(campo === "sku" && !dados.sku)) base[campo] = dados[campo];
+  for (const campo of ["variacoes", "escolhas", "rotuloVariacao", "nota", "preco"]) if (base[campo] === null) delete base[campo];
+  const novo = { ...base, ativo: a.ativo !== 0, ajustado: true, novo: Boolean(a.novo) };
+  if (novo.tipo === "venda") {
+    if (novo.variacoes) {
       let precos = {};
       try { precos = a.precos_variacoes ? JSON.parse(a.precos_variacoes) : {}; } catch { precos = {}; }
-      novo.variacoes = p.variacoes.map((v) => (typeof precos[v.id] === "number" ? { ...v, preco: precos[v.id] / 100 } : v));
+      novo.variacoes = novo.variacoes.map((v) => (typeof precos[v.id] === "number" ? { ...v, preco: precos[v.id] / 100 } : v));
     } else if (typeof a.preco_centavos === "number") {
       novo.preco = a.preco_centavos / 100;
     }
   }
+  if (!novo.fotos || !novo.fotos.length) novo.fotos = [novo.nome];
+  if (!novo.itens) novo.itens = [];
   return novo;
 }
 
 /**
  * Catálogo a usar nesta requisição: o do arquivo com os ajustes do painel
- * (preço e ligado/desligado). Inclui os desligados (ativo: false); as
- * páginas públicas escondem esses, o painel mostra todos.
+ * (textos, opções, preço e ligado/desligado), mais os produtos criados no
+ * painel (no fim da lista) e as fotos enviadas por ele. Inclui os desligados
+ * (ativo: false); as páginas públicas escondem esses, o painel mostra todos.
  */
 export async function catalogoAtual(env) {
-  let ajustes = [];
+  let ajustes = [], fotos = [];
   if (env && env.DB) {
     try {
-      ajustes = (await env.DB.prepare("SELECT slug, ativo, preco_centavos, precos_variacoes FROM ajustes_produto").all()).results || [];
+      const [a, f] = await env.DB.batch([
+        env.DB.prepare("SELECT slug, ativo, preco_centavos, precos_variacoes, dados, novo, criado_em FROM ajustes_produto"),
+        env.DB.prepare("SELECT id, slug, alt FROM fotos_produto ORDER BY slug, ordem, criado_em"),
+      ]);
+      ajustes = a.results || [];
+      fotos = f.results || [];
     } catch (e) {
-      console.error("loja: não foi possível ler os ajustes do painel (migração 0002 aplicada?)", e.message);
+      console.error("loja: não foi possível ler os ajustes do painel (migrações 0002 e 0003 aplicadas?)", e.message);
     }
   }
   const mapa = new Map(ajustes.map((a) => [a.slug, a]));
-  return PRODUTOS.map((p) => aplicarAjuste(p, mapa.get(p.slug)));
+  const lista = PRODUTOS.map((p) => aplicarAjuste(p, mapa.get(p.slug)));
+  const novos = ajustes.filter((a) => a.novo && !PRODUTOS.some((p) => p.slug === a.slug))
+    .sort((x, y) => (x.criado_em || 0) - (y.criado_em || 0))
+    .map((a) => aplicarAjuste(undefined, a));
+  const todos = lista.concat(novos);
+  if (fotos.length) {
+    const porProduto = new Map();
+    for (const f of fotos) {
+      if (!porProduto.has(f.slug)) porProduto.set(f.slug, []);
+      porProduto.get(f.slug).push({ id: f.id, alt: f.alt || "" });
+    }
+    for (const p of todos) {
+      const doPainel = porProduto.get(p.slug);
+      if (doPainel) {
+        p.fotosPainel = doPainel;
+        p.fotos = doPainel.map((f) => f.alt || p.nome);
+      }
+    }
+  }
+  return todos;
 }
 
 export const produtoPorSlug = (slug, lista = PRODUTOS) => lista.find((p) => p.slug === slug);

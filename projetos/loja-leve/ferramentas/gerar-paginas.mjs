@@ -1,12 +1,14 @@
 // Gera as páginas fixas do site a partir de src/loja/marca.js e do catálogo:
-//   index.html, orcamento.html, obrigado.html (servidas como arquivo)
+//   index.html, orcamento.html, obrigado.html, politicas.html (servidas como arquivo)
 //   src/loja/modelo.html (topo, menu e rodapé das páginas da loja e do /admin)
 // Assim o menu, o rodapé e a marca ficam iguais em todo lugar.
 // Uso (na pasta projetos/loja-leve):  node ferramentas/gerar-paginas.mjs
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MARCA, OPCOES_ORCAMENTO, ORIGEM_FRETE } from "../src/loja/marca.js";
+import { MARCA, OPCOES_ORCAMENTO, ORIGEM_FRETE, VENDEDOR, POLITICAS } from "../src/loja/marca.js";
 import { CATEGORIAS, PRODUTOS } from "../src/loja/catalogo.js";
+import { RETIRADA, REGIOES, DISTANCIA } from "../src/loja/frete.js";
+import { DIAS_DEMO } from "../src/loja/pedidos.js";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -116,6 +118,7 @@ function rodape(scripts) {
         <ul>
 ${PAGINAS.map(([href, nome]) => `          <li><a href="${href}">${nome}</a></li>`).join("\n")}
           <li><a href="/loja/carrinho">Carrinho</a></li>
+          <li><a href="/politicas">Políticas da loja</a></li>
         </ul>
       </div>
       <div>
@@ -127,12 +130,15 @@ ${cats}
       <div>
         <h3>Contato</h3>
         <ul>
-          <li><a href="/orcamento">Orçamento por e-mail</a></li>${insta}
+          <li><a href="/orcamento">Orçamento por e-mail</a></li>
+          <li><a href="mailto:${esc(VENDEDOR.email)}">${esc(VENDEDOR.email)}</a></li>
+          <li>${esc(VENDEDOR.telefone)}</li>${insta}
           <li>${esc(MARCA.regiao)}</li>
         </ul>
       </div>
     </div>
-    <p class="assinatura">© <span id="ano">${ANO}</span> ${esc(MARCA.nomeCompleto)}${MARCA.ficticio ? " · negócio fictício para demonstração" : ""}</p>
+    <p class="assinatura">© <span id="ano">${ANO}</span> ${esc(MARCA.nomeCompleto)}${MARCA.ficticio ? " · negócio fictício para demonstração" : ""}<br />
+      ${esc(VENDEDOR.nome)} · ${esc(VENDEDOR.documento)} · ${esc(VENDEDOR.endereco)}</p>
   </footer>
 
   <!-- Botão flutuante -->
@@ -226,7 +232,7 @@ ${ILUSTRACAO}
     <section class="faixa" aria-label="Como comprar">
       <ul class="faixa-info">
         <li><strong>Compra pelo site</strong>Pix, cartão ou boleto, com pagamento seguro</li>
-        <li><strong>Entrega própria</strong>Frete calculado pelo CEP, saindo de ${esc(ORIGEM_FRETE.nome)}</li>
+        <li><strong>${RETIRADA.ativo ? "Entrega ou retirada" : "Entrega própria"}</strong>Frete calculado pelo CEP, saindo de ${esc(ORIGEM_FRETE.nome)}${RETIRADA.ativo ? ", ou retire sem frete" : ""}</li>
         <li><strong>Sob medida</strong>Orçamento por e-mail, sem compromisso</li>
         <li><strong>Feito à mão</strong>Cada peça sai única do ateliê</li>
       </ul>
@@ -263,7 +269,7 @@ ${cards}
         </li>
         <li>
           <h3>Receba</h3>
-          <p>Entrega própria em ${esc(MARCA.regiao)}. Mais longe, combinamos o envio.</p>
+          <p>Entrega própria em ${esc(MARCA.regiao)}${RETIRADA.ativo ? " ou retirada no ateliê" : ""}. Mais longe, combinamos o envio.</p>
         </li>
       </ol>
     </section>
@@ -282,7 +288,7 @@ const FAQ = [
   ["Quais madeiras vocês usam?", "Cumaru, jatobá e peroba-rosa nas peças da loja. Nos móveis sob medida, ajudamos a escolher pela cor, pelo uso e pelo preço."],
   ["Quanto tempo leva uma peça sob medida?", "Depende do tamanho: de 10 dias para peças pequenas a 30 dias para móveis. O prazo vai junto com o orçamento."],
   ["Como cuido da madeira?", "Lave com pouca água e sabão neutro, seque na hora e passe óleo mineral de vez em quando. Nada de lava-louças."],
-  ["Como funciona a entrega?", `Entrega própria saindo de ${ORIGEM_FRETE.nome}, com o frete calculado pelo CEP na hora da compra. Para mais longe, combinamos transportadora.`],
+  ["Como funciona a entrega?", `Entrega própria saindo de ${ORIGEM_FRETE.nome}, com o frete calculado pelo CEP na hora da compra${RETIRADA.ativo ? ", ou retirada sem frete no ateliê" : ""}. Para mais longe, combinamos transportadora. Detalhes nas políticas da loja.`],
   ["Posso pagar a encomenda em partes?", "Sim: 50% para começar e 50% na entrega, por Pix ou boleto. Na loja, o cartão parcela pelo próprio pagamento do site."],
 ];
 
@@ -385,6 +391,119 @@ ${faq}
 ${rodape(SCRIPTS)}`;
 }
 
+
+// ------------------------------------------------------------ politicas.html
+// MODELO de políticas: cumpre o que a lei pede para loja online (Decreto
+// 7.962/2013, CDC e LGPD) com os dados de marca.js e frete.js. Cada loja de
+// verdade revisa o texto com o contador ou o advogado dela antes de vender.
+const reaisTxt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function politicas() {
+  const P = POLITICAS, V = VENDEDOR;
+  const regioes = REGIOES.map((r) => {
+    const onde = r.cidades ? `${esc(r.nome)} (${esc(r.cidades.join(", "))})` : esc(r.nome);
+    const gratis = r.gratisAcima ? `, grátis em compras a partir de ${reaisTxt(r.gratisAcima)}` : "";
+    return `          <li><strong>${onde}:</strong> ${reaisTxt(r.valor)}${gratis}; ${esc(r.prazo)}.</li>`;
+  });
+  if (DISTANCIA.ativo) {
+    regioes.push(`          <li><strong>Outros endereços até ${DISTANCIA.RAIO_MAX_KM} km de ${esc(ORIGEM_FRETE.nome)}:</strong> calculado pela distância, a partir de ${reaisTxt(DISTANCIA.MINIMO)}; ${esc(DISTANCIA.PRAZO)}.</li>`);
+  }
+  regioes.push(`          <li><strong>Mais longe:</strong> o frete é combinado por e-mail antes do envio. Se você não concordar com o valor, cancelamos o pedido e devolvemos tudo o que foi pago.</li>`);
+  const indice = [
+    ["quem-vende", "Quem vende"], ["compra", "Compra e pagamento"], ["entrega", "Entrega e retirada"],
+    ["desistencia", "Desistência da compra"], ["defeitos", "Defeitos, trocas e garantia"], ["nota-fiscal", "Nota fiscal"],
+    ["privacidade", "Privacidade e dados pessoais"], ["atendimento", "Atendimento"],
+  ].map(([id, nome]) => `          <li><a href="#${id}">${nome}</a></li>`).join("\n");
+
+  return `${cabeca({ titulo: esc(`Políticas da loja | ${MARCA.nomeCompleto}`), descricao: esc(`Compra, pagamento, entrega, desistência, trocas e privacidade na loja da ${MARCA.nomeCompleto}.`) })}
+<body data-pagina="politicas">
+${topo("politicas")}
+  <main id="topo">${FAIXA_FICTICIO}
+    <section class="cabecalho-pagina">
+      <p class="trilha"><a href="/">Início</a> / Políticas da loja</p>
+      <p class="sobretitulo">Políticas da loja</p>
+      <h1>Como funcionam a compra, a entrega e as trocas</h1>
+      <p class="lead">Tudo o que vale para quem compra pelo site, em texto direto. Versão de ${esc(P.atualizadoEm)}: a que vale para o seu pedido é a da data da compra.</p>${MARCA.ficticio ? `
+      <div><p class="aviso-politicas"><strong>Loja de demonstração:</strong> os dados da empresa são fictícios. Numa loja de verdade, este texto é revisado com o contador ou o advogado da empresa antes de vender.</p></div>` : ""}
+    </section>
+
+    <section class="secao politicas">
+      <nav class="politicas-indice" aria-label="Nesta página">
+        <ol>
+${indice}
+        </ol>
+      </nav>
+
+      <div class="politicas-texto">
+        <h2 id="quem-vende">Quem vende</h2>
+        <ul>
+          <li><strong>Empresa:</strong> ${esc(V.nome)}</li>
+          <li><strong>${esc(V.documento.split(" ")[0])}:</strong> ${esc(V.documento.split(" ").slice(1).join(" "))}</li>
+          <li><strong>Endereço:</strong> ${esc(V.endereco)}</li>
+          <li><strong>E-mail:</strong> <a href="mailto:${esc(V.email)}">${esc(V.email)}</a></li>
+          <li><strong>Telefone e WhatsApp:</strong> ${esc(V.telefone)}, ${esc(V.horario)}</li>
+        </ul>
+
+        <h2 id="compra">Compra e pagamento</h2>
+        <ul>
+          <li>Os preços estão em reais. O frete aparece separado, antes de você pagar.</li>
+          <li>O pagamento é feito pelo Mercado Pago: Pix, cartão de crédito ou boleto. Os dados do cartão vão direto para o Mercado Pago; a loja não vê nem guarda.</li>
+          <li>O pedido é confirmado quando o pagamento é aprovado: o Pix na hora, o boleto em até 3 dias úteis. Se o Pix ou o boleto vencer sem pagamento, o pedido é cancelado sem custo.</li>
+          <li>Depois de pagar, a página do pedido mostra a situação e serve de comprovante: dá para imprimir ou salvar em PDF. Guarde o endereço dessa página.</li>
+          <li>${esc(P.sobMedida)}</li>
+        </ul>
+
+        <h2 id="entrega">Entrega e retirada</h2>
+        <p>Os prazos contam a partir da confirmação do pagamento.</p>
+${RETIRADA.ativo ? `        <h3>Retirada na loja, sem frete</h3>
+        <p>${esc(RETIRADA.local)}: ${esc(RETIRADA.endereco)}. ${esc(RETIRADA.horario.charAt(0).toUpperCase() + RETIRADA.horario.slice(1))}; ${esc(RETIRADA.prazo)}. Avisamos por e-mail quando estiver pronto.</p>
+` : ""}        <h3>Entrega própria</h3>
+        <ul>
+${regioes.join("\n")}
+        </ul>
+        <p>Se não houver ninguém para receber, combinamos uma nova entrega pelo e-mail ou pelo telefone do pedido.</p>
+
+        <h2 id="desistencia">Desistência da compra</h2>
+        <p>Você pode desistir da compra em até ${P.diasDesistencia} dias contados do dia em que recebeu ou retirou o produto, sem precisar explicar o motivo (Código de Defesa do Consumidor, art. 49).</p>
+        <ul>
+          <li><strong>Como pedir:</strong> na página do pedido, em "Quero desistir desta compra", com o e-mail usado na compra. A confirmação aparece na hora, com a data e um número de protocolo. Também vale pedir pelo e-mail <a href="mailto:${esc(V.email)}">${esc(V.email)}</a> ou pelo telefone ${esc(V.telefone)}.</li>
+          <li><strong>Devolução do dinheiro:</strong> devolvemos tudo o que você pagou, inclusive o frete, pelo mesmo meio de pagamento. No cartão, pedimos o estorno ao Mercado Pago assim que recebemos o pedido de desistência; o prazo para aparecer na fatura depende do banco do cartão.</li>
+          <li><strong>Produto:</strong> a coleta fica por nossa conta. Pedimos que ele volte com todas as partes que vieram junto.</li>
+          <li><strong>Sob medida:</strong> as condições de peças feitas por orçamento vão escritas no orçamento aprovado, sempre dentro do Código de Defesa do Consumidor.</li>
+        </ul>
+
+        <h2 id="defeitos">Defeitos, trocas e garantia</h2>
+        <ul>
+          <li><strong>Defeito:</strong> avise em até ${P.diasGarantia} dias depois de receber (CDC, art. 26). Se o defeito só aparecer com o uso, os ${P.diasGarantia} dias contam a partir de quando ele aparecer.</li>
+          <li><strong>O que fazemos:</strong> temos até 30 dias para consertar ou trocar a peça (CDC, art. 18). Se não resolvermos nesse prazo, você escolhe entre outra peça igual, a devolução do valor pago ou um desconto no preço.</li>
+          <li><strong>Troca por gosto</strong> (cor, tamanho) depois do prazo de desistência: quando for possível, combinamos caso a caso.</li>${P.observacaoTrocas ? `
+          <li>${esc(P.observacaoTrocas)}</li>` : ""}
+        </ul>
+
+        <h2 id="nota-fiscal">Nota fiscal</h2>
+        <p>${esc(P.notaFiscal)}</p>
+
+        <h2 id="privacidade">Privacidade e dados pessoais</h2>
+        <p>Quem cuida dos seus dados é a ${esc(V.nome)} (contato: <a href="mailto:${esc(V.email)}">${esc(V.email)}</a>), seguindo a Lei Geral de Proteção de Dados (LGPD).</p>
+        <ul>
+          <li><strong>O que guardamos:</strong> nome, e-mail, telefone (se você informar), endereço de entrega e os itens do pedido. No orçamento: nome, e-mail, telefone, medidas e a mensagem. Não guardamos CPF nem dados do cartão.</li>
+          <li><strong>Para quê:</strong> entregar o pedido, emitir a nota fiscal, responder orçamentos, pedidos e reclamações. Não usamos para propaganda sem você pedir e não vendemos dados.</li>
+          <li><strong>Base na lei:</strong> a execução da compra que você fez e o cumprimento de obrigações legais, como as fiscais (LGPD, art. 7º).</li>
+          <li><strong>Com quem compartilhamos:</strong> o Mercado Pago (pagamento), a Cloudflare (hospeda o site e o banco de pedidos), serviços públicos de CEP (recebem só o CEP, para calcular o frete e preencher o endereço) e a transportadora, quando houver.</li>
+          <li><strong>No seu navegador:</strong> o carrinho, o tema claro ou escuro e os dados do checkout ficam guardados só no seu aparelho, para você não digitar de novo. Para apagar, limpe os dados deste site no navegador. Não usamos cookies de propaganda nem de rastreamento.</li>
+          <li><strong>Por quanto tempo:</strong> os pedidos ficam guardados por ${esc(P.guardaPedidos)}, pelas obrigações fiscais.${MARCA.ficticio ? ` Na loja de demonstração, os pedidos de teste são apagados em ${DIAS_DEMO} dias.` : ""}</li>
+          <li><strong>Seus direitos:</strong> saber se temos dados seus, ver, corrigir e pedir a exclusão do que não somos obrigados a guardar, além de saber com quem compartilhamos (LGPD, art. 18). É só pedir pelo e-mail acima; respondemos em até 15 dias.</li>
+          <li><strong>Segurança:</strong> o site usa conexão segura (HTTPS) e o painel da loja só abre com login.</li>
+        </ul>
+
+        <h2 id="atendimento">Atendimento</h2>
+        <p>Dúvidas, reclamações, cancelamento ou desistência: e-mail <a href="mailto:${esc(V.email)}">${esc(V.email)}</a> ou telefone e WhatsApp ${esc(V.telefone)}, ${esc(V.horario)}. Confirmamos o recebimento pelo mesmo meio e respondemos em até ${P.diasResposta} dias (Decreto 7.962/2013, art. 4º).</p>
+      </div>
+    </section>
+  </main>
+${rodape(SCRIPTS)}`;
+}
+
 // ------------------------------------------------------------ obrigado.html
 function obrigado() {
   return `<!DOCTYPE html>
@@ -433,6 +552,7 @@ const arquivos = {
   "index.html": index(),
   "orcamento.html": orcamento(),
   "obrigado.html": obrigado(),
+  "politicas.html": politicas(),
   "src/loja/modelo.html": modelo(),
 };
 for (const [nome, conteudo] of Object.entries(arquivos)) {

@@ -161,7 +161,7 @@ test("pedido pago aparece em \"Para enviar\" e muda de lista ao sair para entreg
   await expect(page.locator("#detalhe-status")).toHaveText("Salvo.");
   await page.click("#detalhe-fechar");
   await expect(page.locator("#lista-pedidos")).not.toContainText(nome); // saiu de "Para enviar"
-  await page.getByRole("button", { name: "Saíram para entrega" }).click();
+  await page.getByRole("button", { name: "Saíram ou prontos" }).click();
   await expect(page.locator("#lista-pedidos tr", { hasText: nome })).toBeVisible();
 });
 
