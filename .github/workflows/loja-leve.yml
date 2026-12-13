@@ -1,6 +1,8 @@
-# Testes da loja leve de demonstração (projetos/loja-leve): páginas, painel /admin,
+# Testes da loja leve de demonstração (projetos/loja-leve): páginas, políticas,
+# painel /admin (pedidos, desistências, produtos e fotos) e a vitrine pública,
 # acessibilidade (WCAG 2.1 AA, temas claro e escuro), compra completa no modo
-# protótipo, Lighthouse e estresse do banco. Roda só quando a pasta muda.
+# protótipo (entrega e retirada), Lighthouse e estresse do banco.
+# Roda só quando a pasta muda.
 name: Loja leve
 
 on:
@@ -40,7 +42,7 @@ jobs:
         working-directory: projetos/loja-leve
         run: |
           node ferramentas/gerar-paginas.mjs
-          git diff --exit-code -- index.html orcamento.html obrigado.html src/loja/modelo.html
+          git diff --exit-code -- index.html orcamento.html obrigado.html politicas.html src/loja/modelo.html
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - name: Guardar o relatório dos testes

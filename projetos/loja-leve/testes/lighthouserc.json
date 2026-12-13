@@ -6,6 +6,7 @@
       "url": [
         "http://localhost:4173/",
         "http://localhost:4173/orcamento",
+        "http://localhost:4173/politicas",
         "http://localhost:4173/loja",
         "http://localhost:4173/loja/kit-colheres-de-pau",
         "http://localhost:4173/loja/tabua-de-corte-classica",

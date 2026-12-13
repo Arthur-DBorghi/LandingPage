@@ -7,16 +7,14 @@
    ========================================================== */
 import MODELO from "./modelo.html";
 import { CATEGORIAS, catalogoAtual, foto, precoMinimo, produtoPorSlug, categoriaPorSlug } from "./catalogo.js";
-import { MARCA, ORIGEM_FRETE } from "./marca.js";
+import { MARCA, ORIGEM_FRETE, VENDEDOR, POLITICAS } from "./marca.js";
+import { RETIRADA } from "./frete.js";
+import { DIAS_DEMO } from "./pedidos.js";
+import { reais, esc } from "./util.js";
+
+export { reais, esc };
 
 const LOJA = `Loja ${MARCA.nome}`;
-
-const REAIS = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-export const reais = (v) => REAIS.format(v);
-
-export function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-}
 
 const FAIXA_DEMO = `
     <div class="faixa-demo" role="note"><strong>Loja de demonstração:</strong> marca, produtos e preços fictícios; pagamento de teste. Nenhuma cobrança é feita.</div>`;
@@ -170,7 +168,7 @@ ${p.itens.map((i) => `            <li>${esc(i)}</li>`).join("\n")}
           </ul>
           ${p.nota ? `<p class="nota-produto">${esc(p.nota)}</p>` : ""}
 ${compra}
-          <p class="sku">Código: ${esc(p.sku)}</p>
+          ${p.sku ? `<p class="sku">Código: ${esc(p.sku)}</p>` : ""}
         </div>
       </div>
     </section>
@@ -188,7 +186,7 @@ ${relacionados.map(cartao).join("\n")}
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.nome,
-    sku: p.sku,
+    ...(p.sku ? { sku: p.sku } : {}),
     description: p.resumo,
     image: p.fotos.map((f, i) => new URL(foto(p, i, 1400), origem).href),
     brand: { "@type": "Brand", name: MARCA.nome },
@@ -273,6 +271,16 @@ export function paginaCheckout(env) {
               <label for="ck-telefone">Telefone <span class="opcional">(opcional)</span></label>
               <input id="ck-telefone" name="telefone" type="tel" autocomplete="tel" maxlength="30" />
             </div>
+${RETIRADA.ativo ? `            <fieldset class="campo-largo modo-entrega">
+              <legend>Como você quer receber?</legend>
+              <label class="opcao-entrega"><input type="radio" name="entrega" value="entrega" checked /> <span><strong>Entrega no meu endereço</strong><small>Frete calculado pelo CEP</small></span></label>
+              <label class="opcao-entrega"><input type="radio" name="entrega" value="retirada" /> <span><strong>Retirar na loja</strong><small>Sem frete · ${esc(RETIRADA.local)}</small></span></label>
+            </fieldset>
+            <div class="caixa-retirada campo-largo" id="ck-retirada" hidden>
+              <p><strong>Retirada:</strong> ${esc(RETIRADA.endereco)}</p>
+              <p>${esc(cap(RETIRADA.horario))} · ${esc(RETIRADA.prazo)}. Avisamos pelo e-mail quando estiver pronto.</p>
+            </div>
+` : ""}            <div class="campos-endereco campo-largo" id="ck-endereco">
             <div class="campo">
               <label for="ck-cep">CEP</label>
               <input id="ck-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="\\d{5}-?\\d{3}" maxlength="9" placeholder="00000-000" aria-describedby="ck-frete" />
@@ -299,12 +307,15 @@ export function paginaCheckout(env) {
               <input id="ck-cidade" name="cidade" type="text" autocomplete="address-level2" required maxlength="80" />
               <input id="ck-uf" name="uf" type="hidden" />
             </div>
+            <p class="aviso-preco campo-largo">Entrega própria saindo de ${esc(ORIGEM_FRETE.nome)}. Fora da área de entrega, o frete é combinado por e-mail depois do pedido.</p>
+            </div>
             <div class="campo campo-largo">
               <label for="ck-observacao">Observação <span class="opcional">(opcional)</span></label>
-              <textarea id="ck-observacao" name="observacao" rows="3" maxlength="500" placeholder="Ponto de referência, melhor horário para entrega..."></textarea>
+              <textarea id="ck-observacao" name="observacao" rows="3" maxlength="500" placeholder="Ponto de referência, melhor horário..."></textarea>
             </div>
-            <p class="aviso-preco campo-largo">Entrega própria saindo de ${esc(ORIGEM_FRETE.nome)}. Fora da área de entrega, o frete é combinado por e-mail depois do pedido.</p>
+            ${env && env.LOJA_MODO_DEMO === "1" ? `<p class="aviso-demo campo-largo"><strong>Demonstração:</strong> use um nome e um endereço de exemplo. Os pedidos de teste são apagados em ${DIAS_DEMO} dias.</p>` : ""}
             <button type="submit" class="botao campo-largo">Continuar para o pagamento</button>
+            <p class="aceite campo-largo">Ao continuar, você concorda com as <a href="/politicas">políticas da loja</a> (entrega, troca, desistência e privacidade).</p>
             <p class="form-status campo-largo" role="status" aria-live="polite"></p>
           </form>
 
@@ -329,6 +340,7 @@ export function paginaCheckout(env) {
           <p><span>Frete</span><span id="resumo-frete">informe o CEP</span></p>
           <p class="resumo-total"><span>Total</span><strong id="resumo-total">—</strong></p>
           <a class="link-seta" href="/loja/carrinho">Voltar ao carrinho</a>
+${condicoes()}
         </aside>
       </div>
       <noscript><p>Para finalizar a compra, é preciso ter o JavaScript ligado no navegador.</p></noscript>
@@ -358,17 +370,64 @@ export function paginaPedido(env) {
             <button type="button" class="botao" id="demo-aprovar">Simular pagamento aprovado</button>
           </div>
           <p class="form-status" id="pedido-status" role="status" aria-live="polite"></p>
+          <div class="pedido-entrega" id="pedido-entrega" hidden></div>
         </div>
         <aside class="carrinho-resumo" aria-labelledby="pedido-resumo-titulo">
           <h2 id="pedido-resumo-titulo">Itens</h2>
           <ul class="resumo-itens" id="pedido-itens"></ul>
           <p><span>Subtotal</span><span id="pedido-subtotal">—</span></p>
-          <p><span>Frete</span><span id="pedido-frete">—</span></p>
+          <p><span id="pedido-frete-rotulo">Frete</span><span id="pedido-frete">—</span></p>
           <p class="resumo-total"><span>Total</span><strong id="pedido-total">—</strong></p>
+          <button type="button" class="botao botao-secundario" id="pedido-imprimir">Guardar comprovante (imprimir ou PDF)</button>
         </aside>
       </div>
+    </section>
+
+    <section class="secao desistencia" id="desistencia" hidden aria-labelledby="desistencia-titulo">
+      <div class="caixa">
+        <h2 id="desistencia-titulo">Desistir da compra</h2>
+        <p>Você pode desistir em até ${POLITICAS.diasDesistencia} dias depois de receber o pedido, sem precisar explicar o motivo. Devolvemos tudo o que você pagou, inclusive o frete, e a coleta do produto fica por nossa conta. <a href="/politicas#desistencia">Como funciona</a>.</p>
+        <div id="desistencia-feita" class="desistencia-feita" hidden tabindex="-1"></div>
+        <details id="desistencia-abrir">
+          <summary>Quero desistir desta compra</summary>
+          <form id="form-desistencia" class="form-desistencia" novalidate>
+            <div class="campo">
+              <label for="des-email">E-mail usado na compra</label>
+              <input id="des-email" name="email" type="email" autocomplete="email" required maxlength="150" />
+            </div>
+            <div class="campo">
+              <label for="des-motivo">Motivo <span class="opcional">(opcional)</span></label>
+              <textarea id="des-motivo" name="motivo" rows="2" maxlength="500"></textarea>
+            </div>
+            <button type="submit" class="botao botao-secundario">Confirmar a desistência</button>
+            <p class="form-status" id="desistencia-status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section class="secao comprovante-vendedor" aria-labelledby="vendedor-titulo">
+      <h2 id="vendedor-titulo">Quem vende</h2>
+      <p>${esc(VENDEDOR.nome)} · ${esc(VENDEDOR.documento)} · ${esc(VENDEDOR.endereco)} · <a href="mailto:${esc(VENDEDOR.email)}">${esc(VENDEDOR.email)}</a> · ${esc(VENDEDOR.telefone)}</p>
+      <p>Condições desta compra: <a href="/politicas">políticas da loja</a> (versão de ${esc(POLITICAS.atualizadoEm)}).</p>
     </section>
 `;
   return html(env, `Seu pedido | ${LOJA}`, `Situação do pedido na ${LOJA}.`, conteudo,
     '<meta name="robots" content="noindex" />\n  <script src="/assets/js/pedido.js" defer></script>');
+}
+
+const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+
+/** Resumo das condições antes de pagar (Decreto 7.962/2013, art. 4º, I). */
+function condicoes() {
+  return `          <div class="condicoes">
+            <h3>Antes de pagar</h3>
+            <ul>
+              <li><strong>Prazo:</strong> <span id="condicao-prazo">aparece quando você escolher a entrega</span>.</li>
+              <li><strong>Desistência:</strong> até ${POLITICAS.diasDesistencia} dias depois de receber, pela página do pedido, com tudo devolvido, inclusive o frete.</li>
+              <li><strong>Defeito:</strong> ${POLITICAS.diasGarantia} dias para avisar; trocamos, consertamos ou devolvemos o valor.</li>
+              <li><strong>Nota fiscal:</strong> enviada para o seu e-mail.</li>
+            </ul>
+            <p>Vendido por ${esc(VENDEDOR.nome)}, ${esc(VENDEDOR.documento)}. <a href="/politicas">Políticas da loja</a></p>
+          </div>`;
 }

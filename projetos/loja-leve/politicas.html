@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Políticas da loja | Cerne Ateliê de Madeira</title>
+  <meta name="description" content="Compra, pagamento, entrega, desistência, trocas e privacidade na loja da Cerne Ateliê de Madeira." />
+  <meta name="theme-color" content="#15120E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Políticas da loja | Cerne Ateliê de Madeira" />
+  <meta property="og:description" content="Compra, pagamento, entrega, desistência, trocas e privacidade na loja da Cerne Ateliê de Madeira." />
+  <!-- Tema escolhido antes (claro ou escuro), aplicado antes de pintar para não piscar -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/animacoes.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site-marca.css" />
+</head>
+<body data-pagina="politicas">
+
+  <script src="/assets/js/whats.js" defer></script>
+
+  <header class="nav">
+    <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+    <nav aria-label="Páginas">
+      <a href="/">Início</a>
+      <a href="/loja">Loja</a>
+      <a href="/orcamento">Sob medida</a>
+    </nav>
+    <div class="nav-acoes">
+      <button type="button" class="botao-tema" aria-label="Ativar modo claro" title="Modo claro / escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+      <a href="/loja/carrinho" class="botao-carrinho" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span class="carrinho-qtd" hidden>0</span>
+      </a>
+      <a href="/loja" class="botao botao-pequeno">Ver a loja</a>
+      <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="gaveta-fundo" aria-hidden="true"></div>
+  <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert>
+    <div class="gaveta-topo">
+      <a href="/" class="marca" aria-label="Cerne, início">
+      <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+      <span>Cerne</span>
+    </a>
+      <button type="button" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+    </div>
+    <a href="/" class="gaveta-link">Início</a>
+    <a href="/loja" class="gaveta-link">Loja</a>
+    <a href="/orcamento" class="gaveta-link">Sob medida</a>
+    <a href="/loja/carrinho" class="gaveta-link">Carrinho</a>
+    <a href="/loja" class="botao">Ver a loja</a>
+  </nav>
+
+  <main id="topo">
+    <div class="faixa-demo" role="note"><strong>Loja de demonstração:</strong> marca, produtos e preços fictícios; pagamento de teste. Nenhuma cobrança é feita.</div>
+    <section class="cabecalho-pagina">
+      <p class="trilha"><a href="/">Início</a> / Políticas da loja</p>
+      <p class="sobretitulo">Políticas da loja</p>
+      <h1>Como funcionam a compra, a entrega e as trocas</h1>
+      <p class="lead">Tudo o que vale para quem compra pelo site, em texto direto. Versão de 13/12/2026: a que vale para o seu pedido é a da data da compra.</p>
+      <div><p class="aviso-politicas"><strong>Loja de demonstração:</strong> os dados da empresa são fictícios. Numa loja de verdade, este texto é revisado com o contador ou o advogado da empresa antes de vender.</p></div>
+    </section>
+
+    <section class="secao politicas">
+      <nav class="politicas-indice" aria-label="Nesta página">
+        <ol>
+          <li><a href="#quem-vende">Quem vende</a></li>
+          <li><a href="#compra">Compra e pagamento</a></li>
+          <li><a href="#entrega">Entrega e retirada</a></li>
+          <li><a href="#desistencia">Desistência da compra</a></li>
+          <li><a href="#defeitos">Defeitos, trocas e garantia</a></li>
+          <li><a href="#nota-fiscal">Nota fiscal</a></li>
+          <li><a href="#privacidade">Privacidade e dados pessoais</a></li>
+          <li><a href="#atendimento">Atendimento</a></li>
+        </ol>
+      </nav>
+
+      <div class="politicas-texto">
+        <h2 id="quem-vende">Quem vende</h2>
+        <ul>
+          <li><strong>Empresa:</strong> Cerne Ateliê de Madeira (empresa fictícia)</li>
+          <li><strong>CNPJ:</strong> 00.000.000/0001-00</li>
+          <li><strong>Endereço:</strong> Rua de Exemplo, 100 - Granja Viana, Cotia - SP, 06709-000</li>
+          <li><strong>E-mail:</strong> <a href="mailto:contato@cerne.example">contato@cerne.example</a></li>
+          <li><strong>Telefone e WhatsApp:</strong> (11) 90000-0000, segunda a sexta, das 9h às 18h</li>
+        </ul>
+
+        <h2 id="compra">Compra e pagamento</h2>
+        <ul>
+          <li>Os preços estão em reais. O frete aparece separado, antes de você pagar.</li>
+          <li>O pagamento é feito pelo Mercado Pago: Pix, cartão de crédito ou boleto. Os dados do cartão vão direto para o Mercado Pago; a loja não vê nem guarda.</li>
+          <li>O pedido é confirmado quando o pagamento é aprovado: o Pix na hora, o boleto em até 3 dias úteis. Se o Pix ou o boleto vencer sem pagamento, o pedido é cancelado sem custo.</li>
+          <li>Depois de pagar, a página do pedido mostra a situação e serve de comprovante: dá para imprimir ou salvar em PDF. Guarde o endereço dessa página.</li>
+          <li>Peças sob medida são combinadas por orçamento: o prazo, o sinal e as condições de troca vão escritos no orçamento aprovado.</li>
+        </ul>
+
+        <h2 id="entrega">Entrega e retirada</h2>
+        <p>Os prazos contam a partir da confirmação do pagamento.</p>
+        <h3>Retirada na loja, sem frete</h3>
+        <p>Ateliê Cerne, na Granja Viana (Cotia): Rua de Exemplo, 100 - Granja Viana, Cotia - SP. Segunda a sexta, das 9h às 17h; pronto para retirar em até 2 dias úteis depois da confirmação do pagamento. Avisamos por e-mail quando estiver pronto.</p>
+        <h3>Entrega própria</h3>
+        <ul>
+          <li><strong>Cotia:</strong> R$ 20,00, grátis em compras a partir de R$ 300,00; até 3 dias úteis depois da confirmação do pagamento.</li>
+          <li><strong>Cidades vizinhas (Carapicuíba, Vargem Grande Paulista, Embu das Artes, Itapevi, Jandira):</strong> R$ 35,00; até 4 dias úteis depois da confirmação do pagamento.</li>
+          <li><strong>Outros endereços até 60 km de Cotia - SP:</strong> calculado pela distância, a partir de R$ 30,00; até 5 dias úteis depois da confirmação do pagamento.</li>
+          <li><strong>Mais longe:</strong> o frete é combinado por e-mail antes do envio. Se você não concordar com o valor, cancelamos o pedido e devolvemos tudo o que foi pago.</li>
+        </ul>
+        <p>Se não houver ninguém para receber, combinamos uma nova entrega pelo e-mail ou pelo telefone do pedido.</p>
+
+        <h2 id="desistencia">Desistência da compra</h2>
+        <p>Você pode desistir da compra em até 7 dias contados do dia em que recebeu ou retirou o produto, sem precisar explicar o motivo (Código de Defesa do Consumidor, art. 49).</p>
+        <ul>
+          <li><strong>Como pedir:</strong> na página do pedido, em "Quero desistir desta compra", com o e-mail usado na compra. A confirmação aparece na hora, com a data e um número de protocolo. Também vale pedir pelo e-mail <a href="mailto:contato@cerne.example">contato@cerne.example</a> ou pelo telefone (11) 90000-0000.</li>
+          <li><strong>Devolução do dinheiro:</strong> devolvemos tudo o que você pagou, inclusive o frete, pelo mesmo meio de pagamento. No cartão, pedimos o estorno ao Mercado Pago assim que recebemos o pedido de desistência; o prazo para aparecer na fatura depende do banco do cartão.</li>
+          <li><strong>Produto:</strong> a coleta fica por nossa conta. Pedimos que ele volte com todas as partes que vieram junto.</li>
+          <li><strong>Sob medida:</strong> as condições de peças feitas por orçamento vão escritas no orçamento aprovado, sempre dentro do Código de Defesa do Consumidor.</li>
+        </ul>
+
+        <h2 id="defeitos">Defeitos, trocas e garantia</h2>
+        <ul>
+          <li><strong>Defeito:</strong> avise em até 90 dias depois de receber (CDC, art. 26). Se o defeito só aparecer com o uso, os 90 dias contam a partir de quando ele aparecer.</li>
+          <li><strong>O que fazemos:</strong> temos até 30 dias para consertar ou trocar a peça (CDC, art. 18). Se não resolvermos nesse prazo, você escolhe entre outra peça igual, a devolução do valor pago ou um desconto no preço.</li>
+          <li><strong>Troca por gosto</strong> (cor, tamanho) depois do prazo de desistência: quando for possível, combinamos caso a caso.</li>
+          <li>Madeira maciça tem variações naturais de cor e de veio: cada peça é única, e isso não é defeito.</li>
+        </ul>
+
+        <h2 id="nota-fiscal">Nota fiscal</h2>
+        <p>A nota fiscal é emitida pela loja e enviada para o e-mail do pedido em até 2 dias úteis depois da confirmação do pagamento.</p>
+
+        <h2 id="privacidade">Privacidade e dados pessoais</h2>
+        <p>Quem cuida dos seus dados é a Cerne Ateliê de Madeira (empresa fictícia) (contato: <a href="mailto:contato@cerne.example">contato@cerne.example</a>), seguindo a Lei Geral de Proteção de Dados (LGPD).</p>
+        <ul>
+          <li><strong>O que guardamos:</strong> nome, e-mail, telefone (se você informar), endereço de entrega e os itens do pedido. No orçamento: nome, e-mail, telefone, medidas e a mensagem. Não guardamos CPF nem dados do cartão.</li>
+          <li><strong>Para quê:</strong> entregar o pedido, emitir a nota fiscal, responder orçamentos, pedidos e reclamações. Não usamos para propaganda sem você pedir e não vendemos dados.</li>
+          <li><strong>Base na lei:</strong> a execução da compra que você fez e o cumprimento de obrigações legais, como as fiscais (LGPD, art. 7º).</li>
+          <li><strong>Com quem compartilhamos:</strong> o Mercado Pago (pagamento), a Cloudflare (hospeda o site e o banco de pedidos), serviços públicos de CEP (recebem só o CEP, para calcular o frete e preencher o endereço) e a transportadora, quando houver.</li>
+          <li><strong>No seu navegador:</strong> o carrinho, o tema claro ou escuro e os dados do checkout ficam guardados só no seu aparelho, para você não digitar de novo. Para apagar, limpe os dados deste site no navegador. Não usamos cookies de propaganda nem de rastreamento.</li>
+          <li><strong>Por quanto tempo:</strong> os pedidos ficam guardados por 5 anos, pelas obrigações fiscais. Na loja de demonstração, os pedidos de teste são apagados em 7 dias.</li>
+          <li><strong>Seus direitos:</strong> saber se temos dados seus, ver, corrigir e pedir a exclusão do que não somos obrigados a guardar, além de saber com quem compartilhamos (LGPD, art. 18). É só pedir pelo e-mail acima; respondemos em até 15 dias.</li>
+          <li><strong>Segurança:</strong> o site usa conexão segura (HTTPS) e o painel da loja só abre com login.</li>
+        </ul>
+
+        <h2 id="atendimento">Atendimento</h2>
+        <p>Dúvidas, reclamações, cancelamento ou desistência: e-mail <a href="mailto:contato@cerne.example">contato@cerne.example</a> ou telefone e WhatsApp (11) 90000-0000, segunda a sexta, das 9h às 18h. Confirmamos o recebimento pelo mesmo meio e respondemos em até 5 dias (Decreto 7.962/2013, art. 4º).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape-completo">
+    <div class="rodape-grade">
+      <div>
+        <a href="/" class="marca" aria-label="Cerne, início">
+          <svg class="simbolo" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 1.5a11.5 11.5 0 1 1-10.9 7.8"/><path d="M13 5.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M13 9.5a3.5 3.5 0 1 1-3.2 2.1"/></svg>
+          <span>Cerne</span>
+        </a>
+        <p>Peças de madeira feitas à mão para casa e cozinha: prontas para comprar pelo site ou feitas sob medida.</p>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/loja">Loja</a></li>
+          <li><a href="/orcamento">Sob medida</a></li>
+          <li><a href="/loja/carrinho">Carrinho</a></li>
+          <li><a href="/politicas">Políticas da loja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Loja</h3>
+        <ul>
+          <li><a href="/loja?categoria=cozinha">Cozinha</a></li>
+          <li><a href="/loja?categoria=mesa-posta">Mesa posta</a></li>
+          <li><a href="/loja?categoria=organizacao">Organização e parede</a></li>
+          <li><a href="/loja?categoria=moveis">Móveis sob medida</a></li>
+          <li><a href="/loja?categoria=servicos">Serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="/orcamento">Orçamento por e-mail</a></li>
+          <li><a href="mailto:contato@cerne.example">contato@cerne.example</a></li>
+          <li>(11) 90000-0000</li>
+          <li>Cotia, Granja Viana e região</li>
+        </ul>
+      </div>
+    </div>
+    <p class="assinatura">© <span id="ano">2026</span> Cerne Ateliê de Madeira · negócio fictício para demonstração<br />
+      Cerne Ateliê de Madeira (empresa fictícia) · CNPJ 00.000.000/0001-00 · Rua de Exemplo, 100 - Granja Viana, Cotia - SP, 06709-000</p>
+  </footer>
+
+  <!-- Botão flutuante -->
+  <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cerne%20e%20quero%20saber%20mais." class="whats-flutuante" aria-label="Falar pelo WhatsApp" data-whats="Olá! Vim pelo site da Cerne e quero saber mais." target="_blank" rel="noopener">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/tema.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/orcamento.js" defer></script>
+  <script src="/assets/js/loja.js" defer></script>
+  <script src="/assets/js/animacoes.js" defer></script>
+</body>
+</html>

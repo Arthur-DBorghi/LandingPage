@@ -3,7 +3,8 @@
    - Os arquivos do site (index.html, assets/...) são servidos pela
      Cloudflare antes de chegar aqui; este código só atende o que não
      é arquivo: POST /api/orcamento, a loja (/loja, /loja/<produto>,
-     /loja/carrinho, /loja/checkout, /loja/pedido/<id>, /api/loja/...),
+     /loja/carrinho, /loja/checkout, /loja/pedido/<id>, /loja/foto/<id>,
+     /api/loja/...),
      o painel (/admin e /api/admin/..., src/admin) e a página de
      "não encontrada".
    - A marca, a cidade e o e-mail vêm de src/loja/marca.js.
@@ -20,6 +21,7 @@
 import { paginaLista, paginaProduto, paginaCarrinho, paginaCheckout, paginaPedido, apiProdutos } from "./loja/paginas.js";
 import { rotasPedidos } from "./loja/pedidos.js";
 import { rotasAdmin } from "./admin/rotas.js";
+import { servirFoto } from "./loja/fotos.js";
 import { MARCA, EMAIL, OPCOES_ORCAMENTO } from "./loja/marca.js";
 
 const PRODUTOS = OPCOES_ORCAMENTO;
@@ -51,6 +53,8 @@ export default {
       if (url.pathname === "/loja/carrinho") return paginaCarrinho(env);
       if (url.pathname === "/loja/checkout") return paginaCheckout(env);
       if (/^\/loja\/pedido\/[a-f0-9-]{36}$/.test(url.pathname)) return paginaPedido(env);
+      const fotoPainel = url.pathname.match(/^\/loja\/foto\/([a-f0-9-]{36})-(600|1400)$/);
+      if (fotoPainel) return servirFoto(env, fotoPainel[1], Number(fotoPainel[2]));
       const produto = url.pathname.match(/^\/loja\/([a-z0-9-]+)\/?$/);
       if (produto) return paginaProduto(produto[1], url.origin, env);
     }

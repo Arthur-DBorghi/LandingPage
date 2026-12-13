@@ -13,11 +13,17 @@
     "enabled": false,
     "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true }
   },
-  // "1": faixa de demonstração, noindex e pagamento simulado quando não há
-  // credenciais do Mercado Pago. Esta loja é toda de demonstração.
-  // ACCESS_EQUIPE e ACCESS_AUD: Cloudflare Access do /admin (ver LEIA-ME.md).
+  // Endereço da demonstração: subdomínio do site principal (mesma conta da
+  // Cloudflare). O deploy cria o DNS e o certificado sozinho.
+  "routes": [{ "pattern": "loja-demo.arthurborghi.com.br", "custom_domain": true }],
+  // LOJA_MODO_DEMO "1": faixa de demonstração, noindex, pagamento simulado sem
+  // credenciais do Mercado Pago e pedidos de visitantes apagados em 7 dias.
+  // PAINEL_VITRINE "1": /admin aberto a qualquer um, só com pedidos de exemplo e
+  // sem salvar nada (só vale junto com LOJA_MODO_DEMO). Loja de cliente: "0" e
+  // o painel protegido pelo Cloudflare Access (ACCESS_EQUIPE e ACCESS_AUD).
   "vars": {
     "LOJA_MODO_DEMO": "1",
+    "PAINEL_VITRINE": "1",
     "ACCESS_EQUIPE": "",
     "ACCESS_AUD": ""
   },
@@ -25,7 +31,7 @@
   "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "COLE-AQUI-O-ID-DO-BANCO", "migrations_dir": "migrations" }],
   // Prévias de branch não herdam as ligações do site no ar: repetir aqui
   "previews": {
-    "vars": { "LOJA_MODO_DEMO": "1", "ACCESS_EQUIPE": "", "ACCESS_AUD": "" },
+    "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1", "ACCESS_EQUIPE": "", "ACCESS_AUD": "" },
     "d1_databases": [{ "binding": "DB", "database_name": "loja-leve", "database_id": "COLE-AQUI-O-ID-DO-BANCO", "migrations_dir": "migrations" }]
   }
 }

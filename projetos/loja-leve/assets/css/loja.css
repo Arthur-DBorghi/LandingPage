@@ -231,3 +231,61 @@
 @media (max-width: 600px) {
   .caixa.pagamento { padding: 14px; } /* o Brick já tem margem própria: sobra mais largura para ele */
 }
+
+/* Checkout: entrega no endereço ou retirada na loja */
+.modo-entrega { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.modo-entrega legend { grid-column: 1 / -1; margin-bottom: 8px; padding: 0; font-weight: 600; font-size: 0.95rem; }
+.opcao-entrega { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid var(--painel-borda); border-radius: 12px; background: var(--fundo); cursor: pointer; }
+.opcao-entrega:has(input:checked) { border-color: var(--acento); background: var(--fundo-alt); }
+.form-checkout .opcao-entrega input { width: 18px; height: 18px; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--destaque); }
+.opcao-entrega strong { display: block; }
+.opcao-entrega small { display: block; color: var(--texto-suave); font-size: 0.88rem; }
+.campos-endereco { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.campos-endereco[hidden] { display: none; }
+.caixa-retirada, .aviso-demo { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--fundo-alt); border: 1px solid var(--linha); font-size: 0.95rem; }
+.caixa-retirada p { margin: 0; }
+.caixa-retirada p + p { margin-top: 6px; color: var(--texto-suave); }
+.aviso-demo, .caixa .aviso-demo { background: #FFF4D1; color: #3D2E00; border-color: #E9D48F; }
+.aceite { margin: 0; color: var(--texto-suave); font-size: 0.9rem; }
+
+/* Resumo das condições antes de pagar */
+.condicoes { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 0.9rem; color: var(--texto-suave); }
+.condicoes h3 { margin: 0 0 8px; font-family: var(--corpo); font-size: 0.95rem; color: var(--texto); }
+.condicoes ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
+.condicoes strong { color: var(--texto); }
+.carrinho-resumo .condicoes p { display: block; }
+
+/* Página do pedido: entrega, desistência e quem vende */
+.pedido-entrega { padding-top: 14px; border-top: 1px solid var(--linha); }
+.pedido-entrega h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.pedido-entrega p { margin: 0 0 6px; }
+.desistencia .caixa { max-width: 760px; }
+.desistencia h2 { font-size: 1.35rem; margin-bottom: 10px; }
+.desistencia details { margin-top: 14px; }
+.desistencia summary { cursor: pointer; font-weight: 600; color: var(--acento); }
+.form-desistencia { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 14px; align-items: start; }
+.form-desistencia .botao, .form-desistencia .form-status { grid-column: 1 / -1; justify-self: start; }
+.form-desistencia .form-status { margin: 0; font-weight: 600; }
+.form-desistencia .form-status:empty { display: none; }
+.form-desistencia textarea { min-height: 0; }
+.desistencia-feita { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #2E7D32; background: var(--fundo-alt); }
+.desistencia-feita p { margin: 0; }
+.desistencia-feita p + p { margin-top: 6px; color: var(--texto-suave); }
+.comprovante-vendedor { font-size: 0.92rem; color: var(--texto-suave); }
+.comprovante-vendedor h2 { font-size: 1.1rem; margin-bottom: 8px; color: var(--texto); }
+.comprovante-vendedor p { margin: 0 0 4px; }
+.carrinho-resumo #pedido-imprimir { margin-top: 6px; }
+@media (max-width: 560px) {
+  .modo-entrega, .campos-endereco, .form-desistencia { grid-template-columns: 1fr; }
+}
+
+/* Comprovante: imprimir ou salvar em PDF só com o pedido */
+@media print {
+  .nav, .gaveta, .gaveta-fundo, .rodape-completo, .whats-flutuante, .faixa-demo, .trilha,
+  #pedido-demo, #pedido-imprimir, .desistencia details, .pagamento-instrucoes .botao { display: none !important; }
+  .desistencia:not(:has(.desistencia-feita:not([hidden]))) { display: none !important; }
+  body { background: #fff; color: #000; }
+  .pedido { grid-template-columns: 1fr 1fr; }
+  .carrinho-resumo { position: static; }
+  .secao { padding-block: 12px; }
+}

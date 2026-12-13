@@ -29,7 +29,38 @@ export const MARCA = {
   corBarra: { escuro: "#15120E", claro: "#F7F3EC" },
 };
 
-// Ponto de saída das entregas (frete por distância)
+// Quem vende. Obrigatório numa loja de verdade (Decreto 7.962/2013, art. 2º):
+// aparece no rodapé de todas as páginas, no checkout, na página do pedido
+// e nas políticas. Pessoa física vende com o nome e o CPF.
+export const VENDEDOR = {
+  nome: "Cerne Ateliê de Madeira (empresa fictícia)", // razão social
+  documento: "CNPJ 00.000.000/0001-00",
+  endereco: "Rua de Exemplo, 100 - Granja Viana, Cotia - SP, 06709-000",
+  email: "contato@cerne.example",
+  telefone: "(11) 90000-0000",
+  horario: "segunda a sexta, das 9h às 18h",
+};
+
+// Regras que entram na página /politicas, no checkout e na página do pedido.
+// O texto das políticas (ferramentas/gerar-paginas.mjs) é um MODELO:
+// cada loja revisa com o contador ou o advogado dela antes de vender.
+export const POLITICAS = {
+  atualizadoEm: "13/12/2026",
+  // Desistência (direito de arrependimento): 7 dias é o mínimo da lei (CDC, art. 49)
+  diasDesistencia: 7,
+  // Resposta a pedidos e reclamações: até 5 dias (Decreto 7.962/2013, art. 4º)
+  diasResposta: 5,
+  // Defeito aparente em produto durável: 90 dias para reclamar (CDC, art. 26)
+  diasGarantia: 90,
+  notaFiscal: "A nota fiscal é emitida pela loja e enviada para o e-mail do pedido em até 2 dias úteis depois da confirmação do pagamento.",
+  sobMedida: "Peças sob medida são combinadas por orçamento: o prazo, o sinal e as condições de troca vão escritos no orçamento aprovado.",
+  // Por quanto tempo os pedidos ficam guardados (obrigações fiscais)
+  guardaPedidos: "5 anos",
+  // Opcional: algo do ramo que o cliente precisa saber antes de pedir troca
+  observacaoTrocas: "Madeira maciça tem variações naturais de cor e de veio: cada peça é única, e isso não é defeito.",
+};
+
+// Ponto de saída das entregas (frete por distância; regiões e retirada em frete.js)
 export const ORIGEM_FRETE = { nome: "Cotia - SP", lat: -23.6035, lng: -46.9192 };
 
 // E-mails: saem do remetente (domínio com Email Routing na mesma conta da
