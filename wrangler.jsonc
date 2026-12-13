@@ -1,8 +1,9 @@
 {
   // BRANCH SÓ DE PRÉVIA: NUNCA JUNTAR NO MAIN.
   // Aqui o Worker do site serve a loja leve de demonstração (projetos/loja-leve)
-  // no endereço de prévia desta branch, sem banco de dados: a loja abre, o
-  // checkout avisa que falta o banco e o painel /admin mostra pedidos de exemplo.
+  // no endereço de prévia desta branch, sem banco de dados: a loja e as políticas
+  // abrem, o checkout avisa que falta o banco e o painel /admin mostra os pedidos
+  // de exemplo do jeito da demonstração pública (PAINEL_VITRINE).
   // A prévia já fica atrás do login do Cloudflare Access ("Previews only").
   "name": "arthurdefendiborghi",
   "compatibility_date": "2026-12-08",
@@ -11,8 +12,8 @@
   "assets": {
     "directory": "./projetos/loja-leve"
   },
-  "vars": { "LOJA_MODO_DEMO": "1", "ADMIN_SEM_LOGIN": "1" },
+  "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1" },
   "previews": {
-    "vars": { "LOJA_MODO_DEMO": "1", "ADMIN_SEM_LOGIN": "1" }
+    "vars": { "LOJA_MODO_DEMO": "1", "PAINEL_VITRINE": "1" }
   }
 }
