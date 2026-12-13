@@ -42,8 +42,10 @@ export async function rotasAdmin(request, env, url) {
     if (caminho.startsWith("/api/")) return erro(acesso.motivo, 403);
     return paginaFechada(acesso.motivo);
   }
-  if ((caminho === "/admin") && (request.method === "GET" || request.method === "HEAD")) return paginaPainel(acesso);
+  const semBanco = !env.DB && env.LOJA_MODO_DEMO === "1";
+  if ((caminho === "/admin") && (request.method === "GET" || request.method === "HEAD")) return paginaPainel(acesso, semBanco);
   if (!caminho.startsWith("/api/admin/")) return erro("Não encontrado.", 404);
+  if (semBanco) return vitrineSemBanco(request, url, caminho);
   if (!env.DB) return erro("Banco de pedidos não ligado (DB no wrangler.jsonc).", 503);
 
   // Alterações: só do próprio site e só em JSON (protege contra envio de outro site)
@@ -336,12 +338,12 @@ function paginaFechada(motivo) {
   });
 }
 
-function paginaPainel(acesso) {
+function paginaPainel(acesso, semBanco = false) {
   const filtros = [["enviar", "Para enviar"], ["pagar", "Aguardando pagamento"], ["enviados", "Saíram para entrega"], ["concluidos", "Concluídos"], ["todos", "Todos"]]
     .map(([id, nome], i) => `          <button type="button" data-filtro="${id}" aria-pressed="${i === 0}">${nome}</button>`).join("\n");
   const andamentos = Object.entries(ANDAMENTOS).map(([id, nome]) => `                <option value="${id}">${nome}</option>`).join("\n");
   const corpo = `${TOPO(acesso.usuario)}
-${acesso.semLogin ? `  <div class="faixa-alerta" role="note"><strong>Painel sem login.</strong> Só para experimentar a demonstração: no ar, proteja /admin com o Cloudflare Access.</div>\n` : ""}
+${semBanco ? `  <div class="faixa-demo" role="note"><strong>Vitrine sem banco:</strong> pedidos de exemplo; as alterações ficam ligadas quando o banco de dados for criado.</div>\n` : ""}${acesso.semLogin ? `  <div class="faixa-alerta" role="note"><strong>Painel sem login.</strong> Só para experimentar a demonstração: no ar, proteja /admin com o Cloudflare Access.</div>\n` : ""}
   <main class="admin" id="topo">
     <h1>Painel da loja</h1>
 
@@ -417,4 +419,73 @@ ${andamentos}
   return new Response(documento(`Painel | ${MARCA.nome}`, corpo, '  <script src="/assets/js/admin.js" defer></script>'), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
   });
+}
+
+// ------------------------------------------------------------ vitrine sem banco
+// Só no modo demonstração e sem o banco D1 ligado: o painel abre com pedidos
+// de exemplo (fixos) para mostrar como fica. Nada é gravado.
+function pedidosDeExemplo() {
+  const hora = 3600 * 1000, agora = Date.now();
+  const P = (slug) => PRODUTOS.find((p) => p.slug === slug);
+  const item = (slug, q, variacao) => {
+    const p = P(slug);
+    const v = variacao ? p.variacoes.find((x) => x.id === variacao) : null;
+    return { slug, nome: p.nome, variacao: v ? v.nome : null, escolha: p.escolhas ? p.escolhas.valores[0] : null, quantidade: q, preco: v ? v.preco : p.preco };
+  };
+  const base = [
+    ["Mariana Alves", "Cotia/SP", [item("tabua-de-corte-classica", 1, "m")], "pago", "pix", null, 2],
+    ["João Pereira", "Carapicuíba/SP", [item("kit-colheres-de-pau", 2), item("trio-descansos-de-panela", 1)], "pago", "credit_card", "enviado", 20],
+    ["Patrícia Gomes", "Barueri/SP", [item("prateleira-flutuante", 2, "80")], "pago", "pix", "separando", 6],
+    ["Rafael Souza", "Osasco/SP", [item("petisqueira-giratoria", 1)], "aguardando_pagamento", "boleto", null, 1],
+    ["Camila Rocha", "São Paulo/SP", [item("nicho-hexagonal", 1, "3")], "pago", "credit_card", "entregue", 50],
+    ["Lucas Martins", "Vargem Grande Paulista/SP", [item("bandeja-com-alcas", 1, "55")], "cancelado", "pix", null, 80],
+  ];
+  return base.map(([nome, cidade, itens, status, metodo, andamento, horas], k) => {
+    const subtotal = itens.reduce((t, i) => t + i.preco * i.quantidade, 0);
+    const frete = cidade.startsWith("São Paulo") ? null : 30 + k * 6;
+    return {
+      id: `00000000-0000-4000-8000-00000000000${k + 1}`, numero: 1006 - k, criadoEm: agora - horas * hora, nome,
+      email: nome.split(" ")[0].toLowerCase() + "@exemplo.com", telefone: "(11) 90000-0000", cidade,
+      endereco: `Rua de Exemplo, ${100 + k * 7} - Centro, ${cidade}`, cep: "06700000", itens,
+      subtotal, frete, total: subtotal + (frete || 0), freteACombinar: frete === null, status, metodo, andamento, demo: true,
+    };
+  });
+}
+
+async function vitrineSemBanco(request, url, caminho) {
+  if (request.method === "POST") return erro("Vitrine sem banco: crie o banco de dados para salvar alterações.", 409);
+  const pedidos = pedidosDeExemplo();
+  if (caminho === "/api/admin/resumo") {
+    const pagos = pedidos.filter((p) => p.status === "pago");
+    return json({ ok: true, paraEnviar: pagos.filter((p) => !p.andamento || p.andamento === "separando").length,
+      aguardandoPagamento: pedidos.filter((p) => p.status === "aguardando_pagamento").length,
+      pagosNoMes: pagos.length, vendidoNoMes: pagos.reduce((t, p) => t + p.total, 0) });
+  }
+  if (caminho === "/api/admin/pedidos" || caminho === "/api/admin/pedidos.csv") {
+    const f = url.searchParams.get("filtro") || "todos";
+    const busca = String(url.searchParams.get("busca") || "").trim().toLowerCase().replace("#", "");
+    const regra = {
+      todos: () => true,
+      pagar: (p) => p.status === "aguardando_pagamento",
+      enviar: (p) => p.status === "pago" && (!p.andamento || p.andamento === "separando"),
+      enviados: (p) => p.andamento === "enviado",
+      concluidos: (p) => ["entregue", "cancelado"].includes(p.andamento) || ["cancelado", "recusado", "reembolsado"].includes(p.status),
+    }[f] || (() => true);
+    const lista = pedidos.filter(regra).filter((p) => !busca || String(p.numero) === busca || p.nome.toLowerCase().includes(busca));
+    return caminho.endsWith(".csv") ? planilha(lista) : json({ ok: true, pedidos: lista });
+  }
+  const um = caminho.match(/^\/api\/admin\/pedidos\/([a-f0-9-]{36})$/);
+  if (um) {
+    const p = pedidos.find((x) => x.id === um[1]);
+    if (!p) return erro("Pedido não encontrado.", 404);
+    return json({
+      ok: true,
+      pedido: { ...p, atualizadoEm: p.criadoEm, observacao: p.numero === 1005 ? "Deixar na portaria." : null, mpPagamentoId: null, nota: p.andamento === "enviado" ? "Saiu com o motoboy às 14h." : null },
+      itens: p.itens,
+      eventos: p.status === "pago" ? [{ criado_em: p.criadoEm + 60000, origem: "demo", status: "approved", detalhe: `simulado (${p.metodo})` }] : [],
+      andamentos: ANDAMENTOS,
+    });
+  }
+  if (caminho === "/api/admin/produtos") return json({ ok: true, ...(await listarProdutos({})) });
+  return erro("Não encontrado.", 404);
 }
